@@ -1,0 +1,13 @@
+\documentclass[border=3pt,12pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+$\displaystyle
+\begin{aligned}
+\text{base\_size} &= \max(1,\lfloor N/K\rfloor)\\
+\text{remainder} &= N\bmod K\\
+\text{size}_{\min} &= \text{base\_size}\\
+\text{size}_{\max} &= \text{base\_size}+1\quad(\text{remainder}>0)\\
+\text{size}_{\max} &= \max(\text{size}_{\max},\text{size}_{\min})
+\end{aligned}
+$
+\end{document}

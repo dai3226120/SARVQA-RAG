@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>2026-10-27 论文全面复查 · 照做版</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      word-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <style>
+  body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;max-width:1100px;margin:2rem auto;padding:0 1.5rem;line-height:1.65;color:#222}
+  h1,h2,h3,h4{line-height:1.3;margin-top:1.6em}
+  h1{border-bottom:2px solid #00417D;padding-bottom:.3em}
+  h2{border-bottom:1px solid #ddd;padding-bottom:.2em}
+  table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92em}
+  th,td{border:1px solid #bbb;padding:6px 8px;vertical-align:top}
+  th{background:#eef2f7}
+  tr:nth-child(even){background:#fafbfc}
+  code{background:#f3f4f6;padding:1px 4px;border-radius:3px;font-size:.9em}
+  pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px;border:1px solid #e5e7eb}
+  pre code{background:none;padding:0}
+  blockquote{border-left:4px solid #ccc;margin-left:0;padding-left:1rem;color:#555}
+  hr{border:none;border-top:1px solid #ddd;margin:2rem 0}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">2026-10-27 论文全面复查 · 照做版</h1>
+</header>
+<h1 id="论文全面复查-照做版">2026-10-27 论文全面复查 · 照做版</h1>
+<p>核查对象：<code>C:\Users\戴威\Desktop\study\毕设\意图识别\毕业论文\面向意图识别的遥感问答语义补全研究-戴威-ZF2221119</code></p>
+<p>核查依据：<code>tex/*.tex</code>、<code>main.tex</code>、<code>main.pdf</code>（143 页，2026-10-26 17:32 编译，0 undefined reference）、<code>main.log</code>、<code>main.toc/lot/lof</code>、<code>ref.bib</code>；数据源 <code>archive/tmp-scripts/jl1/sartext_ablation_16models.json</code>、<code>benchmark/core/metrics.py</code>、<code>benchmark/core/benchmarker.py</code>、<code>agent/data/sar_slices.csv</code>、<code>dataset_split/train|val|test.csv</code>、<code>archive/tmp-scripts/ppt_acceptance/acceptance_result.json</code>；代码 <code>agent/mainapp.py</code>、<code>agent/agent_registry.py</code>、<code>agent/mainagent.py</code>、<code>agent/rag/**</code>、<code>config/chroma.yml</code>。</p>
+<p>判定口径：</p>
+<ul>
+<li><strong>P0</strong>：送审前必改。不改会被形式审查打回，或答辩时被一句话问穿。</li>
+<li><strong>P1</strong>：影响一致性、可复现性、可追溯性。不改会造成前后矛盾或数字无法复算。</li>
+<li><strong>P2</strong>：文字、单位、格式统一。不影响结论，但影响观感。</li>
+</ul>
+<p>使用方式：P0 每条给「位置 → 查找 → 改为 → 原因」；P1/P2 用表，按章排列；专项一至四是可直接粘贴的 LaTeX 块。<strong>本报告只改口径与表述，不改任何实测数字；所有数字都能追到源文件。</strong></p>
+<h3 id="核查边界先说清楚没做什么">核查边界（先说清楚没做什么）</h3>
+<ul>
+<li>未重跑任何模型；所有复算基于现有 JSON/CSV/日志，不引入新的端点波动。</li>
+<li>未做人工判题复核；Correct Rate 的偏差判断基于代码路径与单裁判设置，不是人工标注对照。</li>
+<li>未联网核对外部文献；参考文献问题只查了 <code>ref.bib</code>/<code>main.bbl</code> 的字段与正文引用一致性。</li>
+<li>未逐页目视全部 143 页；版面问题来自 <code>main.log</code> 的 Overfull/Underfull 与重点页核查。</li>
+<li>未修改论文或代码；本报告是照做版清单，所有改动由你执行。</li>
+</ul>
+<hr />
+<h2 id="总体判定">〇、总体判定</h2>
+<h3 id="数值层数据可信口径要重写">0.1 数值层：数据可信，口径要重写</h3>
+<ul>
+<li>第六章 8 张实证表 <strong>407/407 个数值</strong>可由 <code>sartext_ablation_16models.json</code>、原始 CSV 复算；正文 30 组关键数值 <strong>29 组吻合</strong>。</li>
+<li><strong>验证集口径</strong>：5,000 行即 5,000 个不重复样本，唯一键为 <code>(id, question)</code>。论文中任何关于重复 ID、唯一 ID 数量的解释性文字，直接删除，不作为问题项。</li>
+<li><strong>需删除的冗余解释</strong>：<code>tex/chap_appendix.tex:30</code> 与 <code>:33</code> 两行（「验证集唯一图像 id」「重复 id 行数」）整行删除；验证集口径只保留「5,000 条，唯一键为 (id, question)」。</li>
+<li>唯一算术不一致：<strong>27.1%</strong> 与表中两位小数 <code>0.041/0.056</code> 反算 <strong>26.8%</strong>；原始值为 <code>41.0/56.2 ms</code>，对应 27.05%。处理：表内改毫秒，保留 27.1%（见 P1-1）。</li>
+<li>结论：<strong>不需要重跑实验</strong>。需要把「分母、判题方式、指标类型、运行批次」四件事写清楚。</li>
+</ul>
+<h3 id="结构层目标链基本闭合缺口集中在三处">0.2 结构层：目标链基本闭合，缺口集中在三处</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>目标/承诺</th>
+<th>现有证据</th>
+<th>闭环动作</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>目标 1：三类候选要素，检验贡献方向与幅度</td>
+<td>16 模型消融：范例 −19.03pp、格式 −3.27pp、先验 +1.38pp</td>
+<td>6.6.2 解释「先验知识反升」</td>
+<td>已闭环</td>
+</tr>
+<tr class="even">
+<td>目标 2：15 万余条 → 3 万余切片</td>
+<td>155,375 → 31,100 片（31,050 满片 + 50 簇尾）</td>
+<td>修附录算术（P0-20）</td>
+<td>已闭环</td>
+</tr>
+<tr class="odd">
+<td>目标 3：命中率 70%、耗时降 20%</td>
+<td>88.8%、27.1%、正确率代价 1.66pp</td>
+<td>拆「纯检索 41ms / 端到端 207ms」（P0-13）</td>
+<td>已闭环</td>
+</tr>
+<tr class="even">
+<td>目标 4：文本质量多数模型 ≥10%、无系统性退化</td>
+<td>ROUGE-L 14/16、METEOR 15/16、BLEU-4 15/16；SAR-GPT 单例为负</td>
+<td>补 §6.2.2 数据与 SAR-GPT 解释（P0-7）</td>
+<td>补一段即可闭环</td>
+</tr>
+<tr class="odd">
+<td>总体：平均提升 ≥8pp</td>
+<td>全部 16 模型正增益，平均 +19.86pp</td>
+<td>说明 G0/G1 分批（P0-8）</td>
+<td>已闭环</td>
+</tr>
+<tr class="even">
+<td>原型系统：开发与验收</td>
+<td>7.1–7.7；17 条用例</td>
+<td>改验收口径（P0-13）</td>
+<td>改口径后闭环</td>
+</tr>
+<tr class="odd">
+<td>标题级：意图识别</td>
+<td>2.5.2 把意图识别操作化为语义簇归属</td>
+<td>补操作化定义与评测（P0-2）</td>
+<td>需操作化定义</td>
+</tr>
+</tbody>
+</table>
+<h3 id="科学性六个效度问题">0.3 科学性：六个效度问题</h3>
+<ol type="1">
+<li><strong>图像级重叠</strong>：验证集 4,442/4,444（<strong>99.95%</strong>）的图片出现在训练集；测试集 13,046/13,055（<strong>99.93%</strong>）。问题级重叠 41.54%，问答对级重叠 54/5,000（1.08%）。「独立测试场景」「与训练集隔离」「盲测」均不成立（P0-1）。</li>
+<li><strong>G0/G1 非同期</strong>：16 个模型中 <strong>9 个</strong>的 G1 运行时间早于 G0，最早相差 8 天；直接注入组的部分 G0 来自更早批次（P0-8）。</li>
+<li><strong>判题模型自评</strong>：Qwen3.8-27B 同时是 16 个被评模型之一，又承担语义匹配判定与检索编排（P0-3）。</li>
+<li><strong>验证集既调参又评测</strong>：5,000 条同时用于阈值调优与最终指标；20,000 条测试集未进入最终评测（P0-1）。</li>
+<li><strong>单次运行无显著性</strong>：每个模型×变体只有一个时间戳，无重复运行、无置信区间、无配对检验；全文多处「显著」没有统计支撑（P0-4、P1）。</li>
+<li><strong>8,192 不是实测边界</strong>：11 个 ≥8,192 的模型只做直接注入、无两阶段对照；5 个 &lt;8,192 的模型中，SkyEyeGPT +3.68pp、GeoChat +1.96pp 直接注入反而更好（P0-5）。</li>
+</ol>
+<h3 id="格式层三处会被形式审查打回">0.4 格式层：三处会被形式审查打回</h3>
+<ul>
+<li>结论小节编号变成 <code>.1 总结</code>、<code>.2 展望</code>（P0-18）。</li>
+<li>成果页整页仍是模板占位文字（P0-17）。</li>
+<li>第 7 章正文 Overfull <strong>134.99pt</strong>，约 2.25cm 被页边裁掉（P0-19）。</li>
+</ul>
+<h3 id="一句话">0.5 一句话</h3>
+<p>论文的「数」站得住，「说法」需要重做：把目标写成可检验的，把口径写成可复算的，把边界写成有证据的，把意外写成有解释的。</p>
+<hr />
+<h2 id="一p0送审前必改共-20-条">一、P0（送审前必改，共 20 条）</h2>
+<h3 id="p0-0-速查表">P0-0 速查表</h3>
+<table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>主题</th>
+<th>一句话动作</th>
+<th>影响面</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0-1</td>
+<td>数据集划分与「盲测」</td>
+<td>改称「问题级留出」，披露图像级 99.95% 重叠</td>
+<td>3.1.3、附录 A、6.6.2</td>
+</tr>
+<tr class="even">
+<td>P0-2</td>
+<td>意图识别的操作化</td>
+<td>定义为「语义簇语境归属」，不声称独立分类器</td>
+<td>摘要、1.3、2.5.2、5.3、结论</td>
+</tr>
+<tr class="odd">
+<td>P0-3</td>
+<td>指标口径与判题自评</td>
+<td>拆 Correct Rate / 文本指标 / Cosine 三类分母；披露裁判兼候选</td>
+<td>6.1.3、6.2、6.6.2</td>
+</tr>
+<tr class="even">
+<td>P0-4</td>
+<td>替代关系的因果断言</td>
+<td>降为描述性关联，报 r/R²，删「同一份知识」</td>
+<td>6.2.4、6.5.3、结论</td>
+</tr>
+<tr class="odd">
+<td>P0-5</td>
+<td>8,192 界线</td>
+<td>改称「路径分配阈值」，补两个反例</td>
+<td>6.2.3、6.6.1、结论</td>
+</tr>
+<tr class="even">
+<td>P0-6</td>
+<td>表 6.10 的 G0 标签</td>
+<td>G0 = 无检索；全量检索另列实验组</td>
+<td>6.4、表 6.9/6.10</td>
+</tr>
+<tr class="odd">
+<td>P0-7</td>
+<td>目标 4 文本质量</td>
+<td>补 14/16、15/16、15/16 与 SAR-GPT 单例</td>
+<td>6.2.2、6.2.4、结论</td>
+</tr>
+<tr class="even">
+<td>P0-8</td>
+<td>G0/G1 非同期</td>
+<td>写明分批运行，结论不作显著性推断</td>
+<td>6.2.1、6.6.2</td>
+</tr>
+<tr class="odd">
+<td>P0-9</td>
+<td>「预注册」</td>
+<td>删除「预注册」，改「检验阈值」</td>
+<td>1.3.1</td>
+</tr>
+<tr class="even">
+<td>P0-10</td>
+<td>「规模最大」</td>
+<td>改「问答语义密度最高之一」，承认 SARLANG 条数更多</td>
+<td>3.1.2</td>
+</tr>
+<tr class="odd">
+<td>P0-11</td>
+<td>IG≥0 / ROUGE-L 定义</td>
+<td>IG 可为负；ROUGE-L 是 F1 不是 recall</td>
+<td>2.5.3、2.5.4</td>
+</tr>
+<tr class="even">
+<td>P0-12</td>
+<td>默认 Prompt 去格式约束</td>
+<td>正文注明原型默认 wof 版，格式约束由消融单独验证</td>
+<td>7.3、7.7</td>
+</tr>
+<tr class="odd">
+<td>P0-13</td>
+<td>17/17 验收</td>
+<td>拆 4 完整 / 11 部分 / 2 离线引用；NFR-1 拆两口径</td>
+<td>7.7、结论</td>
+</tr>
+<tr class="even">
+<td>P0-14</td>
+<td>FR-3 参数恢复</td>
+<td>改「服务端当轮清除，界面值保留」</td>
+<td>7.7.1、TC-5</td>
+</tr>
+<tr class="odd">
+<td>P0-15</td>
+<td>增量更新</td>
+<td>改「源文件 MD5 跳过 + 全量重建」</td>
+<td>2.3.2、7.3、7.7</td>
+</tr>
+<tr class="even">
+<td>P0-16</td>
+<td>知识集默认 180,375</td>
+<td>附录 D 注明必须指向 train.csv；建议改配置</td>
+<td>附录 D、代码</td>
+</tr>
+<tr class="odd">
+<td>P0-17</td>
+<td>成果页模板</td>
+<td>填真实成果或「无」，删全部说明文字</td>
+<td>成果页</td>
+</tr>
+<tr class="even">
+<td>P0-18</td>
+<td>结论小节编号</td>
+<td>改 <code>\section*</code> + <code>\addcontentsline</code></td>
+<td>结论章</td>
+</tr>
+<tr class="odd">
+<td>P0-19</td>
+<td>第 7 章 134.99pt 裁切</td>
+<td>拆开 <code>st.chat_message(...).write_stream</code> 长 token</td>
+<td>7.3</td>
+</tr>
+<tr class="even">
+<td>P0-20</td>
+<td>附录切片数算术</td>
+<td>31,050 满片 + 50 簇尾（25×2 + 25×3）</td>
+<td>附录 A</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="p0-1-数据集划分与盲测声明">P0-1 数据集划分与「盲测」声明</h3>
+<p><strong>位置</strong>：<code>tex/chap_Empirical Research Design for High-Quality Prompts.tex:82, 129, 131, 281, 297</code>；<code>tex/chap_appendix.tex:29</code>；<code>tex/chap_Model evaluation and ablation experiments.tex:116</code>。</p>
+<p><strong>查找 1</strong>：</p>
+<pre><code>验证集（5,000条）：作为本次研究消融实验与参数调优的唯一盲测数据集</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>验证集（5,000条）：用于检索参数调优与最终评测的留出集。该集合与训练集在问答对层面基本不重叠（4,946/5,000，98.92%），但在图像层面高度重叠（4,442/4,444，99.95%）；因此本文报告的是同图不同问的问题级泛化，不是跨场景泛化。绝对正确率仅用于同一划分下的横向比较。</code></pre>
+<p><strong>查找 2</strong>：</p>
+<pre><code>从SAR-TEXT 独立测试场景中随机采样生成</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>按问答行分层随机采样生成；同图不同问的样本可能同时出现在训练集与验证集中</code></pre>
+<p><strong>查找 3</strong>：</p>
+<pre><code>与训练集隔离的5,000条验证样本</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>问题级留出的5,000条验证样本（图像级与训练集存在重叠，见3.1.3节）</code></pre>
+<p><strong>查找 4</strong>：全文 <code>盲测</code>（<code>chap_Empirical:82,131</code>、<code>chap_appendix:29</code>）。</p>
+<p><strong>改为</strong>：<code>留出评测</code>；附录表改为「第六章评测与消融的留出集（问题级留出；图像级重叠见3.1.3节）」。</p>
+<p><strong>查找 5</strong>：<code>chap_Model evaluation...:297</code>「导入测试集的批量推理评测日志作为评测基准」。</p>
+<p><strong>改为</strong>：</p>
+<pre><code>测试集（20,000条）仅用于早期日志库的初始化；当前三阶段检索不消费该日志库，最终指标均在验证集上报告。该限制见6.6.2节。</code></pre>
+<p><strong>原因</strong>：独立复算 <code>dataset_split/train.csv</code>（155,375 行 / 20,650 图）、<code>val.csv</code>（5,000 行 / 4,444 图）、<code>test.csv</code>（20,000 行 / 13,055 图）：val 图像 4,442 张在 train 中出现，test 图像 13,046 张在 train 中出现；val 的 4,788 个唯一问题中 1,989 个（41.54%）在 train 中出现；<code>(question, answer)</code> 完全相同的有 54/5,000（1.08%）。原文的「独立测试场景」「与训练集隔离」「唯一盲测」「避免参数过拟合」四处均与数据不符。</p>
+<p><strong>同步改</strong>：6.6.2 增一条局限性：</p>
+<pre><code>数据集划分为问题级留出，而非场景级或图像级留出。验证集与训练集在问答对层面基本不重叠，但图像层面高度重叠（99.95%），问题文本重叠约41.54%。因此本文结果反映同图不同问的问题级泛化能力，跨场景泛化性能可能低于本文报告值。</code></pre>
+<hr />
+<h3 id="p0-2-意图识别的操作化定义">P0-2 意图识别的操作化定义</h3>
+<p><strong>位置</strong>：<code>main.tex</code> 中英文摘要；<code>tex/chap_instruction.tex:4, 57</code>；<code>tex/chap_Related Concepts and Technical Foundations.tex:121-125</code>；<code>tex/chap_Membership-driven dual-path hybrid retrieval.tex:59-70</code>；<code>tex/chap_summary.tex:7</code>。</p>
+<p><strong>查找 1</strong>：</p>
+<pre><code>构建面向遥感问答的意图识别与语义补全框架</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>构建以语义簇语境归属实现意图识别、并以检索增强完成语义补全的框架</code></pre>
+<p>英文摘要对应改为：</p>
+<pre><code>construct a framework that operationalizes intent recognition as semantic-cluster membership and performs semantic completion via retrieval augmentation</code></pre>
+<p><strong>查找 2</strong>：</p>
+<pre><code>本研究采用基于语义聚类的意图识别方法。</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>本文将意图识别操作化为语境归属（intent alignment）：以50个语义簇作为50类语境，用户问题对各簇的隶属度μ即其对各类意图的归属强度，S={μ≥θ}为判定出的意图集合。本文不单独训练意图分类器；意图识别作为检索的副产物完成，其命中率即5.4.1节报告的隶属度命中率。</code></pre>
+<p><strong>查找 3</strong>：<code>chap_Related...:123</code>「用户意图可划分为目标检测、场景分类、地物识别、变化检测、参数反演等几大类」。</p>
+<p><strong>改为</strong>：</p>
+<pre><code>本文将上述任务类型映射为语义簇的语境标签：每个簇对应一类典型的解译逻辑与知识需求；簇标签在第四章由聚类结果的代表性问题人工命名，不参与检索计算。</code></pre>
+<p><strong>查找 4</strong>：<code>chap_summary.tex:7</code>「本文以面向意图识别的遥感问答语义补全为研究目标」。</p>
+<p><strong>改为</strong>：</p>
+<pre><code>本文以「以语境归属实现意图识别、以检索增强完成语义补全」为研究目标</code></pre>
+<p><strong>原因</strong>：全文 13 处「意图识别」，只有 <code>chap_Related:121-125</code> 给出机制说明，且明确写「隐式且高效地完成」；没有独立意图分类模块、没有意图标注、没有意图分类准确率。标题与摘要继续写「构建意图识别框架」，答辩时只需问一句「意图识别的准确率是多少」就会穿。操作化定义为「语义簇归属」后，5.4.1 的 88.8% 命中率就是意图归属命中率，目标可核验、结论可闭环。</p>
+<p><strong>同步改</strong>：6.6.2 增一条边界说明：</p>
+<pre><code>本文将意图识别限定为50类语境归属，不覆盖细粒度意图（如「识别船舶型号」与「统计船舶数量」的区分）；该粒度的意图识别需要额外的标注与分类器，本文未展开。</code></pre>
+<hr />
+<h3 id="p0-3-指标口径与判题自评">P0-3 指标口径与判题自评</h3>
+<p><strong>位置</strong>：<code>tex/chap_Model evaluation and ablation experiments.tex:38, 116, 208</code>；<code>benchmark/core/benchmarker.py:392-395, 613</code>；<code>benchmark/core/metrics.py:156-205</code>。</p>
+<p><strong>查找 1</strong>：</p>
+<pre><code>本文所有指标均以SAR-TEXT验证集的5,000行原始行序为分母计算</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>Correct Rate以5,000行为分母，由Qwen3.8-27B对预测与标准答案做语义匹配判定（输出1/0），空预测直接判0；ROUGE-L、BLEU-4、METEOR为非空预测行的均值；Cosine为bge-small-en-v1.5嵌入向量的余弦相似度。三类指标分母不同，不能统称为「同一分母」。</code></pre>
+<p><strong>查找 2</strong>：</p>
+<pre><code>正确率、ROUGE-L、BLEU、METEOR属于字符串匹配类指标</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>ROUGE-L、BLEU、METEOR属于字符串匹配类指标；Correct Rate为LLM语义判定，不属于字符串匹配</code></pre>
+<p><strong>查找 3</strong>：在 6.1.3 末补：</p>
+<pre><code>需要说明判题设置的两个边界：其一，判题模型Qwen3.8-27B同时是16个候选模型之一，可能存在自评偏好；该偏差对所有模型同向，结果主要用于横向比较。其二，本文未做人工一致性校准，Correct Rate的绝对水平应理解为该判题模型下的语义匹配率，而非人工判定的绝对正确率。</code></pre>
+<p><strong>原因</strong>：<code>benchmark/core/benchmarker.py:392-395</code> 显示空预测直接 <code>correct="0"</code>，其余行调用 <code>call_chat_api</code>（LLM 判题）；<code>:613</code> 的分母是 <code>len(success_results)</code>，不是固定的 5,000；<code>metrics.py:193-205</code> 的 ROUGE-L 返回 <code>fmeasure</code>，不是 recall；<code>:156-171</code> 的 Cosine 未截断，理论范围 <code>[-1,1]</code>。原文把三类指标统称「同一分母/字符串匹配」，定义不成立。</p>
+<p><strong>同步改</strong>：6.6.2 局限性增一条：</p>
+<pre><code>Correct Rate由单一LLM判题，且判题模型同时是候选模型之一；本文未做人工复核与双裁判一致性检验。该设置适合横向比较，不适合把绝对正确率与其他文献直接对比。</code></pre>
+<hr />
+<h3 id="p0-4-参数化知识与检索知识替代的因果断言">P0-4 「参数化知识与检索知识替代」的因果断言</h3>
+<p><strong>位置</strong>：<code>tex/chap_Model evaluation and ablation experiments.tex:210, 332, 755, 759, 761</code>；<code>tex/chap_summary.tex:41</code>。</p>
+<p><strong>查找 1</strong>：</p>
+<pre><code>参数化知识与外部检索知识之间存在替代关系</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>参数化知识与外部检索知识在本组模型上呈描述性负相关：corr(G0,G1)=0.188，corr(G0,增益)=−0.820，R²=0.673。该负相关主要受「基线越高、提升空间越小」的天花板效应影响，不能据此推断二者存在因果替代；本文未做「微调×检索」的2×2叠加实验。</code></pre>
+<p><strong>查找 2</strong>：</p>
+<pre><code>微调所补充的领域知识，与检索所补充的领域知识在很大程度上是同一份</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>微调与检索所补充的领域知识在功能上高度重叠；在本组5对模型中，4对在引入检索后差距缩小或消失，SAR-GPT仍领先6.56个百分点</code></pre>
+<p><strong>查找 3</strong>：</p>
+<pre><code>微调所带来的领域能力成为唯一可用的知识来源</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>在两阶段路径下TinyGPT-V已获得检索知识（57.26%），SAR-GPT仍领先6.56个百分点，说明专用预训练能力未被检索完全替代</code></pre>
+<p><strong>查找 4</strong>：全文「主要呈替代关系」改为「在本组5对模型中主要呈替代趋势（描述性）」。</p>
+<p><strong>原因</strong>：<code>sartext_ablation_16models.json</code> 全表复算：<code>corr(G0,G1)=0.188</code>、<code>corr(G0,增益)=−0.820</code>、<code>R²=0.673</code>；去掉 SAR-GPT 后 <code>r=−0.708</code>，再去掉 Qwen2.5-VL-7B 后 <code>r=−0.607</code>。这是「基线越高、提升越小」的天花板效应，不是「同一份知识」的因果证据。5 对模型对中 SAR-GPT 仍领先 6.56pp，也直接反驳「替代关系」的绝对化表述。</p>
+<hr />
+<h3 id="p0-5-8192-tokens-的实测界线">P0-5 8,192 tokens 的「实测界线」</h3>
+<p><strong>位置</strong>：<code>tex/chap_Model evaluation and ablation experiments.tex:381, 775</code>；<code>tex/chap_summary.tex:41</code>；<code>tex/chap_instruction.tex:468</code>。</p>
+<p><strong>查找 1</strong>：</p>
+<pre><code>本文实测的容量界线为8,192 tokens</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>本文将8,192 tokens作为注入路径的分配阈值（11个模型直接注入、5个模型两阶段后加工），不是在8,192附近做容量扫描得到的临界值。4个低容量模型的直接注入对照均劣于两阶段；SkyEyeGPT与GeoChat直接注入反而分别高3.68与1.96个百分点，说明阈值附近存在模型差异，路径选择应结合实测而非单一数值。</code></pre>
+<p><strong>查找 2</strong>：</p>
+<pre><code>必须改用两阶段后加工</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>本文对上限不足8,192的5个模型采用两阶段后加工；其中4个有直接注入对照的模型均优于直接注入，SkyEyeGPT与GeoChat为例外</code></pre>
+<p><strong>查找 3</strong>：<code>chap_summary.tex:41</code>「本文实测界线为8,192 tokens」改为「本文采用8,192 tokens作为路径分配阈值」。</p>
+<p><strong>查找 4</strong>：<code>chap_instruction.tex:468</code>「明确语义补全的注入路径取决于基座模型的上下文容量」后补「以8,192为分配阈值，非实测临界值」。</p>
+<p><strong>原因</strong>：<code>chap_Model:355-372</code> 的容量表显示，11 个 ≥8,192 的模型只做直接注入、没有两阶段对照；5 个 &lt;8,192 的模型中，SkyEyeGPT 直接注入 38.28%（G0 34.60%，+3.68pp）、GeoChat 33.78%（G0 31.82%，+1.96pp）反而上升，TinyGPT-V 与 SAR-GPT 崩坏。8,192 只是两组模型的分界，不是同一模型不同上下文预算的交叉实验。</p>
+<hr />
+<h3 id="p0-6-表-6.10-的-g0-标签">P0-6 表 6.10 的 G0 标签</h3>
+<p><strong>位置</strong>：<code>tex/chap_Model evaluation and ablation experiments.tex:545, 563, 603, 611</code>；表 6.9/6.10。</p>
+<p><strong>查找 1</strong>：</p>
+<pre><code>1组空白基线（G0，传统单路全量检索）</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>1组空白基线（G0，不启用检索与语义补全）；另设1组纯全量切片检索作为实验组</code></pre>
+<p><strong>查找 2</strong>：6.4 节开头补一句：</p>
+<pre><code>本节的三组配置为：G0（无检索）、全量切片检索（阶段0+阶段1全量）、隶属度筛选检索（阶段0+阶段1隶属度筛选+阶段2兜底）。G0与后两者的差异包含整个检索增强的贡献；隶属度筛选的净效果应以「全量切片检索」为基线，即表6.10的1.66个百分点。</code></pre>
+<p><strong>查找 3</strong>：表 6.10 表注补：</p>
+<pre><code>G0的IG=0、ID=0.2584；纯全量切片检索的IG=101.2989、ID=0.1427、0.056秒；隶属度筛选的IG=95.5238、ID=0.1460、0.041秒。</code></pre>
+<p><strong>原因</strong>：<code>sartext_ablation_16models.json</code> 中 Doubao 的 G0 为 <code>IG=0.0</code>、<code>ID=0.2584</code>，即「不检索」；真正的全量切片检索是实验组（<code>IG=101.2989</code>、<code>0.056s</code>）。原文把 G0 写成「传统单路全量检索」，等于把「无检索」与「全量检索」混为一个基线，导致 1.66pp 的归属不清。</p>
+<hr />
+<h3 id="p0-7-目标-4-的文本质量证据">P0-7 目标 4 的文本质量证据</h3>
+<p><strong>位置</strong>：<code>tex/chap_Model evaluation and ablation experiments.tex:206, 208, 526</code>；<code>tex/chap_summary.tex:9-43</code>；<code>tex/chap_instruction.tex:510</code>。</p>
+<p><strong>查找 1</strong>：6.2.2 节末补一段：</p>
+<pre><code>从文本质量看，16个模型中ROUGE-L相对提升不低于10%的有14个，METEOR不低于10%的有15个，BLEU-4不低于10%的有15个。SAR-GPT是唯一三项均为负的模型：ROUGE-L 0.2943→0.2630（−10.6%）、METEOR 0.2620→0.2555（−2.5%）、BLEU-4 0.0689→0.0458（−33.6%），同期答案平均长度由164.8字符增至223.1字符。该现象与正确率提升1.92个百分点并不矛盾，原因见6.6.2节第5条。</code></pre>
+<p><strong>查找 2</strong>：<code>chap_instruction.tex:510</code>「不出现跨模型的系统性退化」改为：</p>
+<pre><code>除SAR-GPT单例外，其余15个模型未出现文本指标退化</code></pre>
+<p><strong>查找 3</strong>：结论章第2条补：</p>
+<pre><code>文本质量方面，ROUGE-L有14/16、METEOR有15/16、BLEU-4有15/16的模型相对提升不低于10%；SAR-GPT为唯一例外，其n-gram指标下降与答案长度增加同向，详见6.6.2节。</code></pre>
+<p><strong>原因</strong>：从 <code>sartext_ablation_16models.json</code> 逐模型复算：ROUGE-L ≥10% 为 14/16，METEOR ≥10% 为 15/16，BLEU-4 ≥10% 为 15/16；SAR-GPT 三项分别为 −10.6%/−2.5%/−33.6%，答案长度 164.8→223.1。目标 4 的「模型数均超过半数」成立，缺的是把这组数据写进正文。</p>
+<hr />
+<h3 id="p0-8-g0g1-非同期与严格控制无关变量">P0-8 G0/G1 非同期与「严格控制无关变量」</h3>
+<p><strong>位置</strong>：<code>tex/chap_Model evaluation and ablation experiments.tex:421</code>；<code>sartext_ablation_16models.json</code> 的 <code>ts</code> 字段。</p>
+<p><strong>查找</strong>：</p>
+<pre><code>所有实验组均采用完全相同……严格控制无关变量</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>G0与G1为分批运行：16个模型中9个的G1运行时间早于G0（最早相差8天），直接注入组的部分G0结果来自更早批次。本文未做严格同期配对，增益结论以方向和跨模型一致性为主，不作统计显著性推断。直接注入的11个模型平均提升19.74个百分点，两阶段后加工的5个模型平均提升20.12个百分点。</code></pre>
+<p><strong>原因</strong>：<code>sartext_ablation_16models.json</code> 的 <code>ts</code>：Doubao G1 20261003 vs G0 20261009；SAR-GPT G1 20261004 vs G0 20261011；TinyGPT-V G1 20261005 vs G0 20261011；SkyEyeGPT G1 20261007 vs G0 20261011；MiniGPT-v2 G1 20261006 vs G0 20261011；Qwen3.8-27B G1 20261006 vs G0 20261011；GeoChat G1 20261003 vs G0 20261011；InternVL3-8B G1 20261009 vs G0 20261011；Qwen2.5-VL-7B G1 20261009 vs G0 20261011。共 9 个。原文「完全相同/严格控制」与事实不符。</p>
+<p><strong>同步改</strong>：6.6.2 局限性增一条：</p>
+<pre><code>G0与G1分批运行，非严格同期配对；服务端版本、负载与端点状态可能随时间变化。本文未做重复运行与显著性检验，增益结论应理解为描述性差异。</code></pre>
+<hr />
+<h3 id="p0-9-预注册">P0-9 「预注册」</h3>
+<p><strong>位置</strong>：<code>tex/chap_instruction.tex:484</code>。</p>
+<p><strong>查找</strong>：</p>
+<pre><code>（预注册阈值：16个多模态模型平均不低于8个百分点）</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>（检验阈值：16个多模态模型平均不低于8个百分点）</code></pre>
+<p><strong>原因</strong>：全文「预注册」仅此 1 处；无论文、仓库或附录给出注册平台、时间戳、注册材料。保留「预注册」会被追问「在哪里注册的、什么时候注册的」，无法回答。若确有注册记录，改为「预注册于××平台，注册号××，注册时间××」，并把材料放进附录；否则删除「预注册」二字。</p>
+<hr />
+<h3 id="p0-10-规模最大">P0-10 「规模最大」</h3>
+<p><strong>位置</strong>：<code>tex/chap_Empirical Research Design for High-Quality Prompts.tex:71</code>；表 3.1。</p>
+<p><strong>查找</strong>：</p>
+<pre><code>SAR-TEXT是当前开源领域规模最大的高质量SAR图像-文本配对数据集</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>SAR-TEXT是当前开源领域问答语义密度最高的SAR图像-文本配对数据集之一（180,375条，答案平均163.84字）；其总条数低于SARLANG-1M（1,080,580条），但后者答案平均仅4.18字</code></pre>
+<p><strong>原因</strong>：同章表 3.1 明列 SARLANG-1M 1,080,580 条，SAR-TEXT 180,375 条；「规模最大」与自己的表直接矛盾。改为「问答语义密度最高之一」既保留优势，又承认条数事实。</p>
+<hr />
+<h3 id="p0-11-ig0-与-rouge-l-定义">P0-11 IG≥0 与 ROUGE-L 定义</h3>
+<p><strong>位置</strong>：<code>tex/chap_Related Concepts and Technical Foundations.tex:30</code>；<code>tex/chap_Model evaluation and ablation experiments.tex:152, 157</code>；<code>benchmark/core/metrics.py:84-92, 193-205</code>。</p>
+<p><strong>查找 1</strong>：</p>
+<pre><code>其余情况下IG$\geq$0</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>当增强后命中的术语数少于原始问题时，IG为负值；本文按原值报告，不作截断</code></pre>
+<p><strong>查找 2</strong>：</p>
+<pre><code>ROUGE-L（最长公共子序列召回率）</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>ROUGE-L（最长公共子序列F1值）</code></pre>
+<p><strong>查找 3</strong>：</p>
+<pre><code>Cosine相似度值域[0,1]</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>Cosine相似度值域[−1,1]（本文实测均为非负）</code></pre>
+<p><strong>原因</strong>：<code>metrics.py:84-92</code> 的 <code>ig=(p_domain-q_domain)/q_domain</code> 在 <code>p&lt;q</code> 时为负，代码没有截断；<code>metrics.py:193-205</code> 返回 <code>scores['rougeL'].fmeasure</code>，不是 recall；<code>metrics.py:156-171</code> 返回原始余弦，未截断。原文三处定义与实现不符。</p>
+<hr />
+<h3 id="p0-12-原型默认-prompt-去格式约束">P0-12 原型默认 Prompt 去格式约束</h3>
+<p><strong>位置</strong>：<code>tex/chap_Prototype system design and development.tex:194</code>；<code>agent/mainagent.py:56</code>；<code>utils/prompt_loader.py:43-45</code>。</p>
+<p><strong>查找</strong>：</p>
+<pre><code>格式约束部分通过明确输出格式……收束模型的输出空间</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>原型默认采用去刚性格式约束版系统提示词（wof）。该版本在预实验中对小上下文模型更稳定；格式约束的作用由第六章要素消融单独验证，不作为原型默认配置。</code></pre>
+<p><strong>原因</strong>：<code>agent/mainagent.py:56</code> 默认调用 <code>load_system_prompts_wof()</code>；<code>utils/prompt_loader.py:44</code> 明确注释「无格式化指令版本」；默认模型 <code>doubao-seed-2.0-mini</code> 在 <code>agent/agent_registry.py:20</code> 走 <code>MainAgent</code>。也就是说，原型实际运行的是去格式约束版，论文却写系统用格式约束。<strong>二选一</strong>：</p>
+<ul>
+<li>方案 A（推荐，只改论文）：按上面的文字改，说明默认 wof 版、格式约束由消融单独验证；</li>
+<li>方案 B（改代码）：把 <code>mainagent.py:56</code> 改为 <code>load_system_prompts()</code>，重跑 7.7 验收并更新结果。</li>
+</ul>
+<hr />
+<h3 id="p0-13-1717-验收与-nfr-1-口径">P0-13 17/17 验收与 NFR-1 口径</h3>
+<p><strong>位置</strong>：<code>tex/chap_Prototype system design and development.tex:413, 436, 464, 468, 472</code>；<code>archive/tmp-scripts/ppt_acceptance/acceptance_result.json</code>。</p>
+<p><strong>查找 1</strong>：</p>
+<pre><code>通过 17 条，失败 0 条，通过率 100\%</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>17条用例均执行：4条可判为完整通过（按验收记录逐条判定），11条部分验证（仅验证主路径或界面可见性），2条（论文编号TC-16/TC-17）以第六章离线结果替代在线验证。完整通过率4/17；按「通过或部分通过」计为17/17。</code></pre>
+<p><strong>查找 2</strong>：</p>
+<pre><code>原型系统满足全部高优先级功能需求</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>原型系统实现了全部高优先级功能；其中FR-3的参数自动恢复、FR-11的异常路径等为部分验证，详见7.7.3节</code></pre>
+<p><strong>查找 3</strong>：表 7.3 增加「实际结果/证据」列，逐条引用 <code>acceptance_result.json</code> 的 <code>detail</code> 或第六章表号。</p>
+<p><strong>查找 4</strong>：NFR-1 改为：</p>
+<pre><code>纯向量检索阶段平均耗时≤0.05秒/次（实测41.0ms）；在线端到端检索平均耗时≤0.25秒（实测207ms）</code></pre>
+<p><strong>原因</strong>：<code>acceptance_result.json</code> 实际 17 条为 TC-1/2/3/4/5/6/6b/7/9/10a/10b/11/12a/13/14/15/16，<strong>没有 TC-8、TC-17</strong>；论文 TC-15（端点不可达）对应 JSON TC-16，论文 TC-5（调参后恢复）与 JSON TC-5（新开页面阈值0.25）语义不同。TC-9 明细写「隶属度命中率 0.0%（0/1）、平均检索耗时 207ms」；TC-4 明细的阈值是 0.15 而滑杆是 0.1，属部分验证。两套用例编号不是一一对应，必须在表7.3加「验收编号」列建立映射，否则「17/17 通过、100%」不可追溯。NFR-1 的 0.041s 是第六章纯向量检索批量统计，207ms 是在线工具调用（含阶段0、嵌入、调度），两个口径必须分开写。</p>
+<hr />
+<h3 id="p0-14-fr-3-参数轮次结束自动恢复">P0-14 FR-3 参数「轮次结束自动恢复」</h3>
+<p><strong>位置</strong>：<code>tex/chap_Prototype system design and development.tex:391</code>；<code>agent/mainapp.py:157-164, 373-374, 437</code>。</p>
+<p><strong>查找</strong>：</p>
+<pre><code>参数仅在当轮生效、轮次结束自动恢复</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>服务端运行期参数在每轮结束后清除；界面滑杆值在同一会话内保留，新建会话恢复默认值</code></pre>
+<p><strong>同步改</strong>：TC-5 的预期/实际改为「同一会话下一轮仍使用用户设定值；新建会话恢复0.25」。</p>
+<p><strong>原因</strong>：<code>mainapp.py:157-164</code> 每轮把滑杆值写回 <code>st.session_state["params"]</code>；<code>:373-374</code> 下一轮 <code>set_runtime_params(**params)</code> 再读它；<code>:437</code> 的 <code>finally</code> 只清服务端覆盖。因此同一会话下一轮仍用用户调过的值，不会自动恢复默认。TC-5 是「新开页面验证0.25」，不能证明同一会话自动恢复。</p>
+<hr />
+<h3 id="p0-15-增量更新描述">P0-15 增量更新描述</h3>
+<p><strong>位置</strong>：<code>tex/chap_Prototype system design and development.tex:205, 209</code>；<code>tex/chap_Clustering slice knowledge base.tex:26</code>；<code>tex/chap_Related Concepts and Technical Foundations.tex</code> 2.3.2；<code>agent/data/rebuild_vector_stores.py:82-91</code>；<code>agent/rag/builders/slice_builder.py:90-93</code>。</p>
+<p><strong>查找 1</strong>：</p>
+<pre><code>支持在不重建全库的前提下追加新的知识切片</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>支持源文件级增量：切片表MD5未变化时跳过重建；变化时清空并全量重建切片库，类别中心同步重算</code></pre>
+<p><strong>查找 2</strong>：</p>
+<pre><code>更新脚本定期扫描新增数据目录</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>更新脚本由人工或外部调度触发，不内置定时器</code></pre>
+<p><strong>查找 3</strong>：删除「已训练模型分配」「写入FAISS」「定期扫描」等与实现不符的表述；2.3.2 节名「增量式向量库构建」改为「向量库构建与更新」。</p>
+<p><strong>原因</strong>：<code>rebuild_vector_stores.py:82-91</code>：MD5 未变才 <code>skipped=True</code>；变了就 <code>clear_and_rebuild_collection</code> 全量重嵌入。<code>slice_builder.py:90-93</code> 对全量文本 <code>embed_documents</code>、全量 <code>_cluster</code>；<code>:152</code> 只按已有 ID 追加，ID 又是固定命名，内容变化会被跳过。仓库内没有定时扫描器，也没有保存 KMeans 模型做 <code>predict</code>。实际是「源文件级 MD5 跳过 + 全量重建」，不是「切片级增量」。</p>
+<hr />
+<h3 id="p0-16-知识集默认输入仍是-180375">P0-16 知识集默认输入仍是 180,375</h3>
+<p><strong>位置</strong>：<code>agent/rag/core/config.py:119</code>；<code>tex/chap_appendix.tex</code> 附录 D。</p>
+<p><strong>代码侧改法（推荐）</strong>：</p>
+<div class="sourceCode" id="cb66"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># agent/rag/core/config.py:119</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>sar_csv_path: <span class="bu">str</span> <span class="op">=</span> get_abs_path(<span class="st">&quot;dataset_split/train.csv&quot;</span>)</span></code></pre></div>
+<p>或在构建入口加断言：</p>
+<div class="sourceCode" id="cb67"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(pd.read_csv(rag_config.sar_csv_path)) <span class="op">==</span> <span class="dv">155_375</span>, <span class="op">\</span></span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;知识库构建必须使用 train.csv（155,375 条），禁止把验证/测试集并入知识库&quot;</span></span></code></pre></div>
+<p><strong>论文侧改法</strong>：附录 D 增一句：</p>
+<pre><code>知识库构建输入为 dataset_split/train.csv（155,375条）。仓库默认路径 SAR-VQA-180375.csv 为原始全量，构建前必须显式指向 train.csv；否则会把验证/测试集并入知识库。</code></pre>
+<p><strong>原因</strong>：<code>config.py:119</code> 默认 <code>SAR-VQA-180375.csv</code>（180,375 行，含 train/val/test）；<code>slice_builder.py:58</code> 用它作为默认输入。若按默认配置、50 簇重跑，簇大小 3,607/3,608、每簇约 722 片、总计约 36,100 片，且包含测试/验证集。现有 <code>agent/data/sar_slices.csv</code> 的 SAR 部分恰为 31,100 片 / 155,375 条，说明实际产物不是默认配置生成的。这是复现与泄漏的双重风险。</p>
+<hr />
+<h3 id="p0-17-成果页模板">P0-17 成果页模板</h3>
+<p><strong>位置</strong>：<code>tex/chap_achievement.tex:5-46</code>；<code>main.toc:148</code>。</p>
+<p><strong>改法</strong>（按实际逐项填写，不编造）：</p>
+<pre><code>攻读硕士学位期间取得的研究成果
+一、学术论文
+[按作者顺序. 题名. 期刊/会议, 年, 卷(期): 页码. 状态（已发表/录用/在投）]
+（若无，写「无」）
+
+二、发明专利
+[名称, 申请号/授权号, 状态]
+（若无，写「无」）
+
+三、参与项目
+[项目名称, 项目编号, 起止时间, 本人角色]
+（若无，写「无」）</code></pre>
+<p>同时删除 <code>:7,11,13,17,21,26,30,34,46</code> 的全部填写说明；把 <code>:5</code> 的页内标题与 <code>main.toc:148</code> 的章标题统一。</p>
+<p><strong>原因</strong>：当前整页是模板占位文字，<code>:17</code> 仍写「xxxx期刊」，属于未完成页。送审时形式审查会直接标记。</p>
+<hr />
+<h3 id="p0-18-结论小节编号-.1.2">P0-18 结论小节编号 <code>.1/.2</code></h3>
+<p><strong>位置</strong>：<code>tex/chap_summary.tex:5, 48</code>；<code>def/buaa.cls:1056-1074</code>；<code>main.toc:127-128</code>。</p>
+<p><strong>改法 A（推荐，不动模板）</strong>：</p>
+<div class="sourceCode" id="cb70"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\section*</span>{总结}</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="fu">\addcontentsline</span>{toc}{section}{总结}</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a><span class="kw">\section*</span>{展望}</span>
+<span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a><span class="fu">\addcontentsline</span>{toc}{section}{展望}</span></code></pre></div>
+<p><strong>改法 B（动模板）</strong>：把 <code>\summary</code> 宏里的 <code>\thesubsection</code> 改为 <code>\arabic{subsection}</code>。</p>
+<p><strong>原因</strong>：<code>main.toc:127-128</code> 显示 <code>\numberline {.1}</code>、<code>\numberline {.2}</code>；PDF 第 106 页实际排成「.1 总结」。根因是 <code>\summary</code> 宏把 <code>\thesubsection</code> 设为 <code>\@Alph\c@section.\arabic{subsection}</code>，而 section 计数为 0。</p>
+<hr />
+<h3 id="p0-19-第-7-章-134.99pt-裁切">P0-19 第 7 章 134.99pt 裁切</h3>
+<p><strong>位置</strong>：<code>tex/chap_Prototype system design and development.tex:147-148</code>；<code>main.log:2709</code>；PDF 第 92 页。</p>
+<p><strong>查找</strong>：</p>
+<pre><code>前端通过st.chat\_message(&quot;assistant&quot;).write\_stream方法实现逐字渲染</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>前端通过 st.chat\_message(&quot;assistant&quot;) 与 write\_stream 两个方法实现逐字渲染</code></pre>
+<p><strong>原因</strong>：<code>main.log:2709</code> 报 <code>Overfull \hbox (134.9866pt too wide) in paragraph at lines 147--148</code>，超出版心约 2.25cm，已越过纸宽。根因是 <code>st.chat_message("assistant").write_stream</code> 是不可断行的长 token。拆成两个方法名并加空格即可换行。若仍溢出，再加 <code>\allowbreak</code> 或改写为「聊天消息容器与流式写入方法」。</p>
+<hr />
+<h3 id="p0-20-附录切片数算术">P0-20 附录切片数算术</h3>
+<p><strong>位置</strong>：<code>tex/chap_appendix.tex:42, 58</code>。</p>
+<p><strong>查找</strong>：</p>
+<pre><code>31,075 个为常规切片、25 个为簇尾切片</code></pre>
+<p><strong>改为</strong>：</p>
+<pre><code>31,050 个为满5条问答的常规切片，50个为簇尾切片（25个含2条、25个含3条）</code></pre>
+<p><strong>原因</strong>：<code>agent/data/sar_slices.csv</code> 的 SAR 部分实测：31,050 片含 5 条问答，25 片含 2 条，25 片含 3 条；<code>31,050×5 + 25×2 + 25×3 = 155,375</code>。原文「31,075 + 25」中，31,075 个满片已耗尽 155,375 条问答，25 个簇尾片无处安放。</p>
+<hr />
+<h2 id="二p1影响一致性与可复现性共-86-条">二、P1（影响一致性与可复现性，共 86 条）</h2>
+<h3 id="摘要与第一二章p1-01-p1-30">2.1 摘要与第一、二章（P1-01 ~ P1-30）</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>位置</th>
+<th>问题</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1-01</td>
+<td><code>main.tex:188</code></td>
+<td>摘要写「输出格式约束是主要贡献要素」，但格式约束平均仅损失3.27pp，范例损失19.03pp</td>
+<td>改为「多视角解译范例是主要贡献要素，输出格式约束是必要但幅度较小的组件」</td>
+</tr>
+<tr class="even">
+<td>P1-02</td>
+<td><code>main.tex:196</code></td>
+<td>英文摘要用 <code>two-stage refinement path</code>，中文为「两阶段后加工」</td>
+<td>统一为 <code>two-stage post-processing</code></td>
+</tr>
+<tr class="odd">
+<td>P1-03</td>
+<td><code>chap_instruction.tex:4</code></td>
+<td>称「补充了检索增强技术在遥感领域的最新研究进展」，但1.2节无RAG专节、第1章未引RAG文献</td>
+<td>补1.2.x RAG综述，或删该句</td>
+</tr>
+<tr class="even">
+<td>P1-04</td>
+<td><code>chap_instruction.tex:4</code></td>
+<td>称框架「提升可解释性」，全文无可解释性指标或实验</td>
+<td>删除「可解释性」，或补人工可解释性评测</td>
+</tr>
+<tr class="odd">
+<td>P1-05</td>
+<td><code>chap_instruction.tex:545</code></td>
+<td>称2.2「重点阐述优质Prompt研究进展与技术路径」，实际只有三个短小节</td>
+<td>改写1.4的2.2描述，按实际内容概括</td>
+</tr>
+<tr class="even">
+<td>P1-06</td>
+<td><code>chap_instruction.tex:547</code></td>
+<td>写「设计三组对照实验方案」，3.2.2实际为G0—G4五组（1+1+3）</td>
+<td>改为「五组（1+1+3）对照」</td>
+</tr>
+<tr class="odd">
+<td>P1-07</td>
+<td><code>chap_instruction.tex:547</code></td>
+<td>写「统计分析方法」，第3章无统计方法，实验环境在第6章</td>
+<td>删除「统计分析方法」</td>
+</tr>
+<tr class="even">
+<td>P1-08</td>
+<td><code>chap_instruction.tex:549</code></td>
+<td>写「介绍增量式向量库构建方法」，第4章无此节</td>
+<td>改为「介绍向量库构建与更新流程」</td>
+</tr>
+<tr class="odd">
+<td>P1-09</td>
+<td><code>chap_instruction.tex:553</code></td>
+<td>写「基于第三章设计的实证方案」，6.4检索消融与6.5.3微调分析并非第3章设计</td>
+<td>改为「基于第三、五章的设计」</td>
+</tr>
+<tr class="even">
+<td>P1-10</td>
+<td><code>chap_instruction.tex:555</code></td>
+<td>写「交互界面及部署方案」，第7章无部署节，反有7.7需求与验收</td>
+<td>改为「需求分析与测试验收」</td>
+</tr>
+<tr class="odd">
+<td>P1-11</td>
+<td><code>chap_Related...:4</code></td>
+<td>导语的技术顺序与2.1—2.5实际顺序不符，且无独立向量检索小节</td>
+<td>按2.1—2.5重写导语</td>
+</tr>
+<tr class="even">
+<td>P1-12</td>
+<td><code>chap_Model...:44</code></td>
+<td>写「五类范式」，表6.2实际出现通用大模型、通用小模型、轻量级VLM、遥感专用VLM、遥感专用VLM(2026)、检索增强VLM、基座对照等标签</td>
+<td>增加「七类→五类」归并表，或改「多类范式」</td>
+</tr>
+<tr class="odd">
+<td>P1-13</td>
+<td><code>chap_Related...:20</code></td>
+<td>把优质Prompt定义为「经领域语义补全后形成的」，与3.2「三类成分构成」冲突</td>
+<td>区分「优质Prompt（静态三类成分）」与「增强Prompt（检索后构造）」</td>
+</tr>
+<tr class="even">
+<td>P1-14</td>
+<td><code>chap_Related...:117</code></td>
+<td>语义补全定义包含最终Prompt构造G，与第7章f、G分离冲突</td>
+<td>语义补全只定义到Qc，G单列为Prompt构造</td>
+</tr>
+<tr class="odd">
+<td>P1-15</td>
+<td><code>chap_Related...:123</code></td>
+<td>意图类别列了目标检测、场景分类等，未映射到第4章50个语境分类</td>
+<td>增「任务类型→50簇语境标签」映射，或改称「语义主题」</td>
+</tr>
+<tr class="even">
+<td>P1-16</td>
+<td><code>chap_Empirical...:184</code></td>
+<td>写「3-5个与当前问题语义相似」的问答对，实际Top-10切片×每片5条=最多50条</td>
+<td>改为「Top-10切片、每片最多5条问答；容量受限模型按预算裁剪」；或代码真正限制3-5条</td>
+</tr>
+<tr class="odd">
+<td>P1-17</td>
+<td><code>chap_Empirical...:192</code></td>
+<td>写「答案不超过150字」，提示词实际为150 words；InternVL3.5-8B为30 words</td>
+<td>改为「150词」，并注明InternVL3.5-8B的30词直答版</td>
+</tr>
+<tr class="even">
+<td>P1-18</td>
+<td><code>chap_Clustering...:103</code></td>
+<td>写「写入Chroma向量数据库」，第7章称底层用FAISS，存储与索引分工未交代</td>
+<td>改为「Chroma持久化切片，启动时导出为FAISS内存索引」</td>
+</tr>
+<tr class="odd">
+<td>P1-19</td>
+<td><code>chap_Related...:96</code> vs <code>:109</code></td>
+<td>缓存版本机制一处写「版本号变化」，一处写「切片数量组合检测」</td>
+<td>统一为「段计数+最大seq_id检测」</td>
+</tr>
+<tr class="even">
+<td>P1-20</td>
+<td><code>chap_Related...:157</code></td>
+<td>写「BLEU-1~4」，第3章与结果表只报BLEU-4</td>
+<td>明确「本文只报告BLEU-4」</td>
+</tr>
+<tr class="odd">
+<td>P1-21</td>
+<td><code>chap_Related...:30</code></td>
+<td>「39,583条遥感领域术语表」无构建方法、来源、附录</td>
+<td>补术语表来源与附录，或删除具体数字</td>
+</tr>
+<tr class="even">
+<td>P1-22</td>
+<td><code>chap_instruction.tex:238</code></td>
+<td>「GeoChat采用LoRA」句末引 <code>liu2023visual</code>（LLaVA），不是LoRA原文</td>
+<td>改引LoRA论文并补bib</td>
+</tr>
+<tr class="odd">
+<td>P1-23</td>
+<td><code>chap_Empirical...:262</code></td>
+<td>IG/ID句末引 <code>gao2023retrieval</code>，但IG/ID是自定义指标</td>
+<td>删除该引用，或改引指标来源</td>
+</tr>
+<tr class="even">
+<td>P1-24</td>
+<td><code>chap_instruction.tex:222</code></td>
+<td>「于2023年开创性地」与bib <code>hu2025rsgpt</code> 年份不符；GeoChat、Landsat年份也需核对</td>
+<td>统一年份，preprint标注</td>
+</tr>
+<tr class="odd">
+<td>P1-25</td>
+<td><code>chap_instruction.tex:201, 206</code></td>
+<td>「Yuan Y等提出了」整段无直接引用</td>
+<td>补 <code>yuan2023parameter</code> 等来源</td>
+</tr>
+<tr class="even">
+<td>P1-26</td>
+<td><code>chap_instruction.tex:12</code></td>
+<td>「部分场景下甚至超越了专业解译人员的平均水平」无引用无实验；31/53/459/461/465有同类绝对化</td>
+<td>逐条补文献，或限定为「已有研究报告」</td>
+</tr>
+<tr class="odd">
+<td>P1-27</td>
+<td><code>chap_instruction.tex:302</code></td>
+<td>「所有模型在小目标和多目标预测上的性能均较低」绝对化</td>
+<td>限定到所引文献的测评模型</td>
+</tr>
+<tr class="even">
+<td>P1-28</td>
+<td><code>chap_Model...:377</code></td>
+<td>由4个低容量模型推出「两阶段路径对容量受限模型是普遍必要的」</td>
+<td>改为「在本组4个模型上均优于直接注入」</td>
+</tr>
+<tr class="odd">
+<td>P1-29</td>
+<td><code>chap_Model...:510</code></td>
+<td>「唯一在全部模型上均造成显著损失者」——无显著性检验</td>
+<td>改为「均造成下降」；「显著」留给统计检验</td>
+</tr>
+<tr class="even">
+<td>P1-30</td>
+<td><code>chap_Prototype...:119</code></td>
+<td>「取得最高的问答正确率69.88%」，同句又说全量切片70.44%，自相矛盾</td>
+<td>改为「G1中最高；全量切片配置下为70.44%」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="第三四五章p1-31-p1-50">2.2 第三、四、五章（P1-31 ~ P1-50）</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>位置</th>
+<th>问题</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1-31</td>
+<td><code>chap_Empirical...:297</code></td>
+<td>写「导入测试集批量推理日志作为评测基准」，当前三阶段检索不消费日志库</td>
+<td>注明该日志库只服务旧 <code>MembershipCalculator</code>；最终指标在验证集</td>
+</tr>
+<tr class="even">
+<td>P1-32</td>
+<td><code>chap_Empirical...:309</code></td>
+<td>把「领域先验」与「多视角范例」都写成来自语义切片，实际先验来自阶段0文档库、范例来自阶段1切片库</td>
+<td>改为「先验知识←阶段0文档知识库；解译范例←阶段1切片库」</td>
+</tr>
+<tr class="odd">
+<td>P1-33</td>
+<td><code>chap_Empirical...:301</code></td>
+<td>写「语义缺口检测并激活补全」，代码对每个查询无条件执行阶段0/1，无门控</td>
+<td>改为「以隶属度μ作为缺口代理；无独立缺口分类器」</td>
+</tr>
+<tr class="even">
+<td>P1-34</td>
+<td><code>chap_Empirical...:315</code></td>
+<td>写「完成所有参数组合的遍历测试」，仓库无网格遍历脚本</td>
+<td>改为「手动调参」；或补可复现sweep脚本与结果表</td>
+</tr>
+<tr class="odd">
+<td>P1-35</td>
+<td><code>chap_Clustering...:87</code></td>
+<td>写「五个关键环节」，<code>build_all()</code> 只调 <code>build_chroma_collections()</code>，不聚类/切片</td>
+<td>补「先 <code>build_sar_slice()</code> 再入库」的离线构建入口与命令</td>
+</tr>
+<tr class="even">
+<td>P1-36</td>
+<td><code>chap_Membership...:125</code></td>
+<td>写「从全量库O(N)」，实际评测只检索SAR允许簇0–49（31,100片），全库50,160片</td>
+<td>改为「当前数据集允许簇范围内的全部切片（SAR 31,100片）」</td>
+</tr>
+<tr class="odd">
+<td>P1-37</td>
+<td><code>chap_Membership...:65</code></td>
+<td>写「C 的基数=50」、<code>H∈R^{50×d}</code>，实际持久化中心100个、切片库50,160片</td>
+<td>注明50类是SAR评测视图；混合库100类，靠 <code>allowed_clusters()</code> 过滤</td>
+</tr>
+<tr class="even">
+<td>P1-38</td>
+<td><code>chap_Membership...:36</code> vs <code>:246</code></td>
+<td>一处说「无需构建额外索引集合」，一处说「持久化至独立Chroma集合」</td>
+<td>改为「无需额外近似索引；类别中心持久化于独立Chroma集合」</td>
+</tr>
+<tr class="odd">
+<td>P1-39</td>
+<td><code>chap_Membership...:122</code></td>
+<td>正文 k=10，<code>config/chroma.yml:7</code> 与 <code>membership_service.py:417</code> 注释仍写「top-1」</td>
+<td>更新两处注释为「S内top slice_k」；论文不动</td>
+</tr>
+<tr class="even">
+<td>P1-40</td>
+<td>图5.1</td>
+<td>图注把归属阈值标成「τ=0.25」，正文τ=0.02、fit_threshold=0.25</td>
+<td>图改为「fit_threshold=0.25（θ）」；另标「τ=0.02」；<code>Φ*</code>统一为θ</td>
+</tr>
+<tr class="odd">
+<td>P1-41</td>
+<td><code>chap_Empirical...:180</code></td>
+<td>写「领域先验能够显著提升模型识别准确率」，第6章实测移除后平均+1.38pp</td>
+<td>改为「预期可缓解知识缺口，待检验」；并在第6章交叉引用该结论</td>
+</tr>
+<tr class="even">
+<td>P1-42</td>
+<td><code>chap_Membership...:170</code></td>
+<td>称τ/θ「基于大量SAR检索场景实测」得出，配置注释为60条/500类，最终是50/100类</td>
+<td>写明标定样本量与簇数；「大量」改「小规模预实验」</td>
+</tr>
+<tr class="odd">
+<td>P1-43</td>
+<td><code>chap_Membership...:239</code></td>
+<td>写「切片数量组合检测」，代码实际查 <code>COUNT(*), MAX(seq_id)</code></td>
+<td>改为「段计数+最大seq_id」</td>
+</tr>
+<tr class="even">
+<td>P1-44</td>
+<td><code>chap_Membership...:65</code></td>
+<td>写「切片库更新后自动重算」，代码只在同进程内自动，跨进程需重启</td>
+<td>改为「同进程内自动重算；跨进程重建后需重启服务」</td>
+</tr>
+<tr class="odd">
+<td>P1-45</td>
+<td><code>chap_Membership...:62-69</code></td>
+<td>中心公式 <code>c_C=1/nΣv_i</code> 未写归一化，代码返回 <code>centers/norms</code></td>
+<td>公式补 <code>c_C ← c_C / ‖c_C‖</code></td>
+</tr>
+<tr class="even">
+<td>P1-46</td>
+<td><code>chap_Membership...:85,119</code> + 图5.1</td>
+<td>θ、fit_threshold、Φ* 三套符号并存</td>
+<td>统一为 <code>θ = fit_threshold</code>；图与算法同一符号</td>
+</tr>
+<tr class="odd">
+<td>P1-47</td>
+<td><code>chap_Membership...:305</code></td>
+<td>写「与本节的IG小幅下降、ID微升一致」，IG/ID在第6.4节</td>
+<td>改为「与第6.4节」</td>
+</tr>
+<tr class="even">
+<td>P1-48</td>
+<td><code>chap_Membership...:196</code></td>
+<td>「RAG知识库K」同时指切片库与阶段0文档库</td>
+<td>统一为「文档知识库（阶段0）」与「切片库（阶段1）」</td>
+</tr>
+<tr class="odd">
+<td>P1-49</td>
+<td><code>chap_Membership...:280</code></td>
+<td>写「任何未预期Exception强制切阶段2」，代码外层except只记录并raise</td>
+<td>改为「隶属度内核异常时降级」；或把组装阶段纳入降级</td>
+</tr>
+<tr class="even">
+<td>P1-50</td>
+<td><code>chap_Clustering...:177</code></td>
+<td>写「每个校验通过的切片」，<code>_generate_slices</code> 无校验步骤</td>
+<td>删除「校验通过」，或补空内容/长度校验</td>
+</tr>
+</tbody>
+</table>
+<h3 id="第六章p1-51-p1-60">2.3 第六章（P1-51 ~ P1-60）</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>位置</th>
+<th>问题</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1-51</td>
+<td><code>chap_Model...:620</code></td>
+<td>「降幅达27.1%」与表中0.041/0.056反算26.8%不一致</td>
+<td>表内改 <code>41.0/56.2 ms</code>，保留27.1%；或正文改26.8%</td>
+</tr>
+<tr class="even">
+<td>P1-52</td>
+<td><code>chap_Prototype...:464</code></td>
+<td>声明覆盖NFR-1~7，但NFR-6首响≤2秒无专用TC，NFR-5/7仅间接涉及</td>
+<td>补NFR-5/6/7用例，或改「部分覆盖」并列出未覆盖项</td>
+</tr>
+<tr class="odd">
+<td>P1-53</td>
+<td><code>chap_Model...:695</code></td>
+<td>「其余4个降幅不超过0.30个百分点」，实际4个是负值（隶属度更高）</td>
+<td>改为「4个为负值，即隶属度筛选反而高0.06~0.28pp」</td>
+</tr>
+<tr class="even">
+<td>P1-54</td>
+<td><code>chap_Model...:624,777</code></td>
+<td>「约3万条切片」，实际SAR 31,100片、总库50,160片</td>
+<td>改为「31,100个SAR切片（总库50,160片）」</td>
+</tr>
+<tr class="odd">
+<td>P1-55</td>
+<td><code>chap_Model...:603-611</code></td>
+<td>表6.10把模型相关的IG/ID与服务层的命中率/耗时混在一张「单一模型」表</td>
+<td>表注写「IG/ID为Doubao单模型；命中率/耗时为5,000条检索服务统计」</td>
+</tr>
+<tr class="even">
+<td>P1-56</td>
+<td><code>chap_Model...:745-761</code></td>
+<td>表6.14的0.02~3.68pp差异被写成「抹平/显著/趋近于零」，无置信区间</td>
+<td>结论列改「本组描述性差异」；&lt;1pp写「基本持平」</td>
+</tr>
+<tr class="odd">
+<td>P1-57</td>
+<td><code>chap_Model...:188</code></td>
+<td>「属度筛选命中」漏「隶」</td>
+<td>补「隶」</td>
+</tr>
+<tr class="even">
+<td>P1-58</td>
+<td><code>chap_Model...:377</code></td>
+<td>「相对下降38.06个百分点」用词错</td>
+<td>改为「绝对下降38.06个百分点」</td>
+</tr>
+<tr class="odd">
+<td>P1-59</td>
+<td><code>chap_Model...:399-419</code></td>
+<td>表6.9 Overfull 5.32pt</td>
+<td>表内加 <code>\small</code>、<code>\tabcolsep=3pt</code></td>
+</tr>
+<tr class="even">
+<td>P1-60</td>
+<td><code>chap_Model...:594-616</code></td>
+<td>表6.13 Overfull 3.22pt</td>
+<td>表内加 <code>\small</code>、<code>\tabcolsep=3pt</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="第七八章与前后置件p1-61-p1-75">2.4 第七、八章与前后置件（P1-61 ~ P1-75）</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>位置</th>
+<th>问题</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1-61</td>
+<td><code>chap_Prototype...:154</code></td>
+<td>把概念级联 <code>F=V∘G∘f∘S∘E</code> 写成「内部依次执行」，实际由LangGraph Agent决定工具调用</td>
+<td>改为「概念管线」；补ReAct/两阶段实际控制流</td>
+</tr>
+<tr class="even">
+<td>P1-62</td>
+<td><code>chap_Prototype...:263</code></td>
+<td>「提供添加按钮以支持多图输入」，<code>st.file_uploader</code> 实际 <code>accept_multiple_files=False</code></td>
+<td>删除「多图输入」，或实现多文件上传并补TC</td>
+</tr>
+<tr class="odd">
+<td>P1-63</td>
+<td><code>chap_Prototype...:283</code></td>
+<td>「每张图片仅与对应的一次提问关联」，同图追问实际复用会话图片</td>
+<td>改为「staged图片每轮清空；会话图片同会话复用，换图才新建会话」</td>
+</tr>
+<tr class="even">
+<td>P1-64</td>
+<td><code>chap_Prototype...:290</code></td>
+<td>「首token通常1<sub>2秒」「5</sub>15秒」无验收记录；验收总耗时14/22/22/74s</td>
+<td>删除数字，或补首token计时；总耗时按验收JSON写</td>
+</tr>
+<tr class="odd">
+<td>P1-65</td>
+<td><code>chap_Prototype...:414</code></td>
+<td>NFR-2/3/4写「实测88.8%/1.66pp」，实际是第六章离线5,000条结果，在线会话命中率0.0%（0/1）</td>
+<td>表中加「来源」列，在线/离线分开</td>
+</tr>
+<tr class="even">
+<td>P1-66</td>
+<td><code>chap_Prototype...:213</code></td>
+<td>「支持从CSV或JSON读取」，<code>predictor.py:100-107</code> 只 <code>read_csv</code></td>
+<td>删除「或JSON」，或补实现与测试</td>
+</tr>
+<tr class="odd">
+<td>P1-67</td>
+<td><code>chap_Prototype...:220</code></td>
+<td>「过滤输出为空或格式异常的记录」，与附录/代码「空预测记0、分母仍5,000」矛盾</td>
+<td>改为「空预测记0并保留在分母，仅做换行等格式清洗」</td>
+</tr>
+<tr class="even">
+<td>P1-68</td>
+<td><code>chap_Prototype...:230</code></td>
+<td>「状态文件采用原子写入」，<code>resume_any_eval.py:58-87</code> 无临时文件+重命名、无独立状态文件</td>
+<td>改为「读取已有CSV按id去重续跑」</td>
+</tr>
+<tr class="odd">
+<td>P1-69</td>
+<td><code>chap_Prototype...:327</code></td>
+<td>「最大隶属度μmax=0.72」在验收JSON中无记录（实际0.5517/0.2162/0.3609）</td>
+<td>标明「示例流程」，或补真实日志/截图；删除「验证了有效性」</td>
+</tr>
+<tr class="even">
+<td>P1-70</td>
+<td><code>chap_summary.tex:9-43</code></td>
+<td>5条结论无原型系统、在线验收、增量/批量/续跑</td>
+<td>增加「原型系统实现与验收」一条，如实标注部分验证</td>
+</tr>
+<tr class="odd">
+<td>P1-71</td>
+<td><code>chap_summary.tex:41</code></td>
+<td>「图像级检索增强未带来增益：GeoVista-7B」——GeoVista是微调模型，ImageRAG才是图像级检索</td>
+<td>改为「ImageRAG未带来增益；GeoVista的微调优势被语义补全抹平」</td>
+</tr>
+<tr class="even">
+<td>P1-72</td>
+<td><code>chap_appendix.tex:5</code></td>
+<td>附录A–D未被正文引用</td>
+<td>在第六章相关表/段落后加「详见附录A/B/C/D」的 <code>\ref</code></td>
+</tr>
+<tr class="odd">
+<td>P1-73</td>
+<td><code>chap_summary.tex:45</code></td>
+<td>「为降低RSVQA使用门槛提供新思路」——无非专业用户实验</td>
+<td>改为「提供一种可能路径」，并在局限性说明缺用户研究</td>
+</tr>
+<tr class="even">
+<td>P1-74</td>
+<td><code>chap_Prototype...:143</code></td>
+<td>写 <code>st.session_state["message"]</code>，代码用 <code>sessions</code>，每个会话含 <code>{id,name,image,turns}</code></td>
+<td>改为实际键名与结构；历史在渲染时由turn转换</td>
+</tr>
+<tr class="odd">
+<td>P1-75</td>
+<td><code>chap_Prototype...:183</code></td>
+<td>「底层存储采用FAISS」，实际Chroma持久化、FAISS是启动时内存索引</td>
+<td>改为「Chroma持久化切片，启动时构建FAISS内存索引」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="格式与引用p1-76-p1-86">2.5 格式与引用（P1-76 ~ P1-86）</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>位置</th>
+<th>问题</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1-76</td>
+<td><code>main.tex:209</code></td>
+<td>缩略语表 Overfull 36pt，右移入白边</td>
+<td>加 <code>\small</code>、<code>\tabcolsep=4pt</code>，或列宽改3.5/6.8/4.2cm</td>
+</tr>
+<tr class="even">
+<td>P1-77</td>
+<td><code>chap_Model...:553-568</code></td>
+<td>表6.12 Overfull 50.84pt，距纸边约7mm</td>
+<td>加 <code>\small</code>、<code>\tabcolsep=3pt</code>，两个 <code>m{5.2cm}</code> 降到4.2cm</td>
+</tr>
+<tr class="odd">
+<td>P1-78</td>
+<td><code>chap_Prototype...:83-103</code></td>
+<td>表7.2 Overfull 23.19pt</td>
+<td>加 <code>\small</code>、<code>\tabcolsep=4pt</code>，精简「选型依据」列</td>
+</tr>
+<tr class="even">
+<td>P1-79</td>
+<td><code>chap_Empirical...:100-104</code></td>
+<td>表3.2 <code>OSdataset_256_train</code> 压入邻列</td>
+<td>首列改 <code>p{3.4cm}</code>，或用 <code>\seqsplit</code>/<code>\-</code></td>
+</tr>
+<tr class="odd">
+<td>P1-80</td>
+<td><code>chap_instruction.tex:274-292</code></td>
+<td>表1.2 Overfull 8.75pt</td>
+<td>表内加 <code>\small</code>，末列3.5→3.2cm</td>
+</tr>
+<tr class="even">
+<td>P1-81</td>
+<td>表6.5/6.6/6.7/6.8/6.14 vs 表6.11/附录B.2</td>
+<td>同一正确率用0–1与百分数两套单位</td>
+<td>统一为百分数并在表头加「（%）」；或统一0–1并注明</td>
+</tr>
+<tr class="odd">
+<td>P1-82</td>
+<td><code>chap_instruction.tex:142-166</code></td>
+<td>1.2.3标题孤立页底，表1.1漂到下一页</td>
+<td>表1.1改 <code>[!htbp]</code> 并前移；或标题前加 <code>\needspace</code></td>
+</tr>
+<tr class="even">
+<td>P1-83</td>
+<td><code>ref.bib:38,47,56,85,94,115,228,238,246,256,281,306,367</code></td>
+<td>型号名被BibTeX改成小写（Blip-2、Minigpt-4、Rsgpt等）</td>
+<td>题名专名加花括号：<code>{BLIP-2}</code>、<code>{MiniGPT-4}</code>、<code>{RSGPT}</code>等</td>
+</tr>
+<tr class="odd">
+<td>P1-84</td>
+<td><code>ref.bib:340-348</code></td>
+<td><code>bradley2000constrained</code> 输出「20(0): 0」，技术报告被写成期刊</td>
+<td>改 <code>@techreport</code>，删除volume/number/pages</td>
+</tr>
+<tr class="even">
+<td>P1-85</td>
+<td><code>chap_instruction.tex:20,35,73</code></td>
+<td>三幅图约149/146/151dpi，低于300dpi</td>
+<td>重导出≥300dpi或改矢量PDF/EPS</td>
+</tr>
+<tr class="odd">
+<td>P1-86</td>
+<td><code>chap_Prototype...:290</code></td>
+<td><code>5~15秒</code>、<code>1~2秒</code> 中 <code>~</code> 被排成空格</td>
+<td>改 <code>5$\sim$15秒</code>、<code>1$\sim$2秒</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="三p2文字与统一性共-40-条">三、P2（文字与统一性，共 40 条）</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>位置</th>
+<th>问题</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P2-01</td>
+<td><code>main.tex:213</code></td>
+<td>缩略语表「LM &amp; Large Language Model」把LM写成LLM</td>
+<td>改为「LM &amp; Language Model &amp; 语言模型」</td>
+</tr>
+<tr class="even">
+<td>P2-02</td>
+<td><code>main.tex:227</code></td>
+<td>「双语评估替补」直译生硬</td>
+<td>改「双语评估替代指标」</td>
+</tr>
+<tr class="odd">
+<td>P2-03</td>
+<td><code>main.tex:201</code></td>
+<td>英文关键词「Semantic Membership」全文未见</td>
+<td>统一为 <code>Membership Degree</code></td>
+</tr>
+<tr class="even">
+<td>P2-04</td>
+<td><code>chap_instruction.tex:185</code></td>
+<td><code>ROUGE\_L</code> 应为 <code>ROUGE-L</code></td>
+<td>修正</td>
+</tr>
+<tr class="odd">
+<td>P2-05</td>
+<td><code>chap_Related...:72</code></td>
+<td>「创新性地提出」自我评价</td>
+<td>改「提出」</td>
+</tr>
+<tr class="even">
+<td>P2-06</td>
+<td><code>chap_instruction.tex:468</code></td>
+<td>「交叉验证」实际指跨模型验证</td>
+<td>改「跨模型验证」</td>
+</tr>
+<tr class="odd">
+<td>P2-07</td>
+<td><code>chap_instruction.tex:4,468</code></td>
+<td>「动态语义重构框架」「智能语义增强」与「语义补全框架」混用</td>
+<td>全文统一为「语义补全框架/语义补全」</td>
+</tr>
+<tr class="even">
+<td>P2-08</td>
+<td><code>chap_instruction.tex:545,557</code></td>
+<td>写「第二章 相关概念和技术」「总结与展望」，实际章名为「相关概念与技术基础」「结论」</td>
+<td>按实际章名统一</td>
+</tr>
+<tr class="odd">
+<td>P2-09</td>
+<td><code>chap_Empirical...:10</code></td>
+<td>「SAR影像语义补全+意图识别任务」，第3章无意图识别内容</td>
+<td>删除「+意图识别」或改「语义补全任务」</td>
+</tr>
+<tr class="even">
+<td>P2-10</td>
+<td><code>chap_Empirical...:34</code></td>
+<td>表3.2各行「不重复问题数」之和134,227，与全局119,548不一致</td>
+<td>补「跨子集去重后119,548」口径说明</td>
+</tr>
+<tr class="odd">
+<td>P2-11</td>
+<td><code>chap_Model...:641</code></td>
+<td>表6.13「差异(pp)」未定义方向</td>
+<td>表头改「G1降级−G1(pp)」</td>
+</tr>
+<tr class="even">
+<td>P2-12</td>
+<td><code>chap_Model...:687</code></td>
+<td>「这5个模型分别恢复至」，MiniGPT-v2无直接注入实测</td>
+<td>分开写「4个有直接对照的模型」与「5个两阶段结果」</td>
+</tr>
+<tr class="odd">
+<td>P2-13</td>
+<td><code>chap_Clustering...:142</code></td>
+<td>「保证各簇样本数量绝对均匀」</td>
+<td>改「簇间样本量相差不超过1」</td>
+</tr>
+<tr class="even">
+<td>P2-14</td>
+<td><code>chap_Clustering...:169</code></td>
+<td>「切片生成与合并优化」无合并步骤</td>
+<td>改「切片生成与簇尾处理」</td>
+</tr>
+<tr class="odd">
+<td>P2-15</td>
+<td><code>chap_Clustering...:99</code></td>
+<td>「空值填充与格式清理」只实现answer填充</td>
+<td>补question填充与清洗，或删「格式清理」</td>
+</tr>
+<tr class="even">
+<td>P2-16</td>
+<td><code>chap_Empirical...:65</code></td>
+<td>「0.46个专业成像参数和散射特性」把基础概念算进去（成像0.0326、散射0.2084、基础概念0.2215）</td>
+<td>改「0.46个SAR专业术语（成像0.03/散射0.21/基础概念0.22）」</td>
+</tr>
+<tr class="odd">
+<td>P2-17</td>
+<td><code>chap_Empirical...:140</code></td>
+<td>「以256与512为主」，实测256占82.07%、112占12.67%、512占2.33%</td>
+<td>改「256为主（约82%），112次之（约13%），512约2%」</td>
+</tr>
+<tr class="even">
+<td>P2-18</td>
+<td><code>chap_Membership...:170</code></td>
+<td>τ/θ标定依据写「大量实测」，实际60条/500类旧库</td>
+<td>写明样本量与簇数</td>
+</tr>
+<tr class="odd">
+<td>P2-19</td>
+<td><code>chap_Membership...:239</code></td>
+<td>缓存检测描述为「切片数量组合」</td>
+<td>改「段计数+最大seq_id」</td>
+</tr>
+<tr class="even">
+<td>P2-20</td>
+<td><code>chap_Membership...:65</code></td>
+<td>「切片库更新后自动重算」未限定同进程</td>
+<td>补「同进程内；跨进程需重启」</td>
+</tr>
+<tr class="odd">
+<td>P2-21</td>
+<td><code>chap_Membership...:62-69</code></td>
+<td>中心公式缺归一化</td>
+<td>补 <code>c_C ← c_C / ‖c_C‖</code></td>
+</tr>
+<tr class="even">
+<td>P2-22</td>
+<td><code>chap_Membership...:85,119</code> + 图5.1</td>
+<td>θ、fit_threshold、Φ* 三套符号</td>
+<td>统一为 <code>θ=fit_threshold</code></td>
+</tr>
+<tr class="odd">
+<td>P2-23</td>
+<td><code>chap_Membership...:305</code></td>
+<td>「本节」的IG/ID实际在第6.4节</td>
+<td>改「第6.4节」</td>
+</tr>
+<tr class="even">
+<td>P2-24</td>
+<td><code>chap_Membership...:196</code></td>
+<td>「知识库」同时指切片库与阶段0文档库</td>
+<td>统一为「文档知识库」「切片库」</td>
+</tr>
+<tr class="odd">
+<td>P2-25</td>
+<td><code>chap_Membership...:280</code></td>
+<td>异常降级范围写得比代码大</td>
+<td>改为「隶属度内核异常时降级」</td>
+</tr>
+<tr class="even">
+<td>P2-26</td>
+<td><code>chap_Clustering...:177</code></td>
+<td>「校验通过的切片」无校验步骤</td>
+<td>删「校验通过」或补校验</td>
+</tr>
+<tr class="odd">
+<td>P2-27</td>
+<td><code>chap_Model...:624,777</code></td>
+<td>「约3万条」可精确为31,100</td>
+<td>改「31,100个SAR切片（总库50,160片）」</td>
+</tr>
+<tr class="even">
+<td>P2-28</td>
+<td><code>chap_Model...:603-611</code></td>
+<td>表6.10混放模型指标与服务指标</td>
+<td>表注注明来源</td>
+</tr>
+<tr class="odd">
+<td>P2-29</td>
+<td><code>chap_Model...:745-761</code></td>
+<td>「抹平/显著/趋近于零」无区间</td>
+<td>改「本组描述性差异」</td>
+</tr>
+<tr class="even">
+<td>P2-30</td>
+<td><code>chap_Prototype...:470</code></td>
+<td>「缺陷记录」把预期的异常路径当缺陷</td>
+<td>改「异常路径测试记录」，说明均按预期降级</td>
+</tr>
+<tr class="odd">
+<td>P2-31</td>
+<td><code>chap_appendix.tex:250,266-275</code></td>
+<td>附录C讲「四个可用工具」只列两个</td>
+<td>补全四个，或改「两个与检索相关的工具」</td>
+</tr>
+<tr class="even">
+<td>P2-32</td>
+<td><code>chap_appendix.tex:415</code></td>
+<td>附录D温度只写「按部署配置」，漏「多数模型0.2」</td>
+<td>补「多数0.2；Qwen系列、GeoChat-7B、RS-HyRe-R1、GeoVista-7B为0.0」</td>
+</tr>
+<tr class="odd">
+<td>P2-33</td>
+<td><code>chap_appendix.tex:200-204</code></td>
+<td>B.3的G1文本指标均值无法从正文表复核</td>
+<td>注明「由16模型原始预测汇总」，或补逐模型表</td>
+</tr>
+<tr class="even">
+<td>P2-34</td>
+<td><code>main.tex:164</code> + <code>chap_acknowledge.tex:9</code></td>
+<td>封面未列企业导师王雅超；毕业/答辩同日</td>
+<td>按学院口径补 <code>\Cotutor</code>；核对日期</td>
+</tr>
+<tr class="odd">
+<td>P2-35</td>
+<td><code>main.tex:183-199</code></td>
+<td>摘要未提原型系统</td>
+<td>补一句「设计并实现了Streamlit原型系统并完成验收」</td>
+</tr>
+<tr class="even">
+<td>P2-36</td>
+<td><code>chap_summary.tex:5-45</code></td>
+<td>全文无「创新点」小节，但1.4承诺「概括创新点」</td>
+<td>结论章开头列3条创新点并与结论对应，或删1.4承诺</td>
+</tr>
+<tr class="odd">
+<td>P2-37</td>
+<td><code>chap_summary.tex:37</code></td>
+<td>「超过SAR-GPT 7.98个百分点」是新派生值，正文未列表</td>
+<td>写成 <code>69.88%−61.90%=7.98</code>，或第六章补差值</td>
+</tr>
+<tr class="even">
+<td>P2-38</td>
+<td><code>chap_Prototype...:10-15</code></td>
+<td>公式(7-1)定义B、C但未出现在参数里</td>
+<td>改 <code>K=B(D)</code>，说明C⊂H</td>
+</tr>
+<tr class="odd">
+<td>P2-39</td>
+<td><code>config/chroma.yml:7-11,50</code></td>
+<td>注释仍写「top-1」「JL1 3,050条」，与实现/数据不符</td>
+<td>改「S内top slice_k」「JL1 19,060片/50簇」</td>
+</tr>
+<tr class="even">
+<td>P2-40</td>
+<td><code>main.tex:135,138,108</code></td>
+<td>额外加载 <code>txfonts</code>/<code>fontenc</code>，覆盖模板Times；<code>\refcolor{on}</code> 全蓝</td>
+<td>删除 <code>txfonts</code>/<code>fontenc</code>；打印版 <code>\refcolor{off}</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="四专项一新增-6.6.2预期之外的现象及其解释可粘贴-latex">四、专项一：新增 6.6.2「预期之外的现象及其解释」可粘贴 LaTeX</h2>
+<p><strong>插入位置</strong>：<code>tex/chap_Model evaluation and ablation experiments.tex</code> 的 <code>\subsection{核心结论总结}</code> 之后、原 <code>\subsection{实验局限性分析}</code> 之前；原 6.6.2/6.6.3 顺延为 6.6.3/6.6.4。全文无跨章引用 6.6.x 小节号，插入安全；新增表会让后续表号后移，编译两遍并用 <code>\ref</code> 核对。</p>
+<div class="sourceCode" id="cb75"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\subsection</span>{预期之外的现象及其解释}</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>本节集中报告五类在实验前未预期、但对框架适用边界有直接影响的现象。每类按「现象—诊断—验证—边界—启示」组织，避免把事后解释写成事前假设。</span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a><span class="kw">\subsubsection</span>{移除领域先验知识后正确率不降反升}</span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-7"><a href="#cb75-7" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{现象}：在16个模型上移除领域先验知识（wok变体），平均正确率反而提升1.38个百分点，14个模型上升、2个持平，变化范围0.00~+2.76个百分点（表<span class="fu">\ref</span>{tab:chap6_8}）。</span>
+<span id="cb75-8"><a href="#cb75-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-9"><a href="#cb75-9" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{诊断}：检索到的多视角解译范例已经包含成像参数、散射描述与解译逻辑，先验知识与范例在内容上高度重叠；当范例充分时，先验知识不再提供新的判别信息，反而增加上下文长度与注意分散。</span>
+<span id="cb75-10"><a href="#cb75-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-11"><a href="#cb75-11" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{验证}：同一组消融中，移除多视角解译范例平均损失19.03个百分点，移除输出格式约束平均损失3.27个百分点；先验知识的独立贡献接近于零，且在两阶段路径上同样成立（5个模型全部为正或持平）。</span>
+<span id="cb75-12"><a href="#cb75-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-13"><a href="#cb75-13" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{边界}：该结论成立于「范例召回充分」的条件；当知识库缺少与查询匹配的范例、或模型上下文极小时，先验知识可能承担兜底作用，本文未对该条件做对照实验。</span>
+<span id="cb75-14"><a href="#cb75-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-15"><a href="#cb75-15" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{启示}：优质Prompt的要素不是越多越好；在范例充分时，应优先保证范例质量与格式约束，先验知识作为可选项而非必选项。</span>
+<span id="cb75-16"><a href="#cb75-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-17"><a href="#cb75-17" aria-hidden="true" tabindex="-1"></a><span class="kw">\subsubsection</span>{小上下文模型的直接注入崩坏与两个反例}</span>
+<span id="cb75-18"><a href="#cb75-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-19"><a href="#cb75-19" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{现象}：5个服务端上下文上限不足8,192 tokens的模型中，TinyGPT-V直接注入后正确率仅0.06<span class="fu">\%</span>，SAR-GPT降至23.84<span class="fu">\%</span>（G0为61.90<span class="fu">\%</span>）；4个有直接注入对照的模型分别低18.70~57.20个百分点。改用两阶段后加工后，5个模型恢复至56.98<span class="fu">\%</span>~66.16<span class="fu">\%</span>。</span>
+<span id="cb75-20"><a href="#cb75-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-21"><a href="#cb75-21" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{诊断}：直接注入把检索内容与图像、问题一起送入视觉模型，检索文本挤占视觉推理的上下文预算；TinyGPT-V的上下文仅2,048 tokens，且SkyEyeGPT/MiniGPT-v2的2,000为字符预算，实际可用token更少。</span>
+<span id="cb75-22"><a href="#cb75-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-23"><a href="#cb75-23" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{验证}：SkyEyeGPT与GeoChat是反例：直接注入反而分别高3.68与1.96个百分点，说明「低容量必崩坏」不成立，崩坏程度取决于tokenizer、上下文预算与检索内容长度。</span>
+<span id="cb75-24"><a href="#cb75-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-25"><a href="#cb75-25" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{边界}：本文只在2,000~4,096区间做了直接/两阶段对照；8,192以上模型未做两阶段对照，8,192附近没有容量扫描，因此8,192是路径分配阈值，不是实测临界值。</span>
+<span id="cb75-26"><a href="#cb75-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-27"><a href="#cb75-27" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{启示}：注入路径应按「实测预算+tokenizer」选择，不能用一个全局阈值一刀切；对低容量模型，两阶段后加工是稳妥默认，但需保留直接注入的对照。</span>
+<span id="cb75-28"><a href="#cb75-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-29"><a href="#cb75-29" aria-hidden="true" tabindex="-1"></a><span class="kw">\subsubsection</span>{专用微调与语义补全的替代趋势}</span>
+<span id="cb75-30"><a href="#cb75-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-31"><a href="#cb75-31" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{现象}：5对「专用模型—基座」对照中，4对在引入语义补全后差距缩小或消失：GeoVista-7B对Qwen2.5-VL-7B由+11.54pp变为<span class="ss">$-$</span>1.64pp；ImageRAG对InternVL2<span class="fu">\_</span>5-8B为<span class="ss">$-$</span>2.06/<span class="ss">$-$</span>1.26pp；RS-HyRe-R1对Qwen2.5-VL-3B为<span class="ss">$-$</span>0.02/<span class="ss">$-$</span>0.30pp；SkyEyeGPT对MiniGPT-v2为<span class="ss">$-$</span>3.68/<span class="ss">$-$</span>0.32pp。SAR-GPT对TinyGPT-V是唯一例外：G0 +27.56pp、G1 +6.56pp。</span>
+<span id="cb75-32"><a href="#cb75-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-33"><a href="#cb75-33" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{诊断}：微调补充的领域知识与检索补充的领域知识在功能上高度重叠；当基座模型容量足够、检索能可靠提供领域知识时，微调的边际价值下降。跨模型看，G0与增益呈负相关（corr(G0,增益)=<span class="ss">$-$</span>0.820，R<span class="ss">$^2$</span>=0.673），主要是「基线越高、提升空间越小」的天花板效应，不能据此推断因果替代。</span>
+<span id="cb75-34"><a href="#cb75-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-35"><a href="#cb75-35" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{验证}：GeoVista的+11.54pp在G1下变为<span class="ss">$-$</span>1.64pp，说明其微调优势被检索抵消；SAR-GPT在G1下仍领先6.56pp，说明当基座极弱（TinyGPT-V，2,048 tokens、直接注入崩坏）时，专用预训练能力无法被检索完全替代。</span>
+<span id="cb75-36"><a href="#cb75-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-37"><a href="#cb75-37" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{边界}：本文只有5对模型、单次运行，没有做「微调<span class="ss">$</span><span class="sc">\times</span><span class="ss">$</span>检索」的2<span class="ss">$</span><span class="sc">\times</span><span class="ss">$</span>2叠加实验；「替代」是描述性趋势，不是因果结论。</span>
+<span id="cb75-38"><a href="#cb75-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-39"><a href="#cb75-39" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{启示}：在语义补全框架下，专用微调与检索增强主要是功能重叠关系；是否微调取决于基座的能力缺口，缺口越大，微调的独立价值越突出。</span>
+<span id="cb75-40"><a href="#cb75-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-41"><a href="#cb75-41" aria-hidden="true" tabindex="-1"></a><span class="kw">\subsubsection</span>{隶属度筛选的效率—质量权衡}</span>
+<span id="cb75-42"><a href="#cb75-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-43"><a href="#cb75-43" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{现象}：隶属度筛选相对全量切片检索，平均检索耗时由56.2ms降至41.0ms（27.1<span class="fu">\%</span>），隶属度命中率88.8<span class="fu">\%</span>；16个模型上正确率平均低1.66个百分点，IG下降5.70<span class="fu">\%</span>，ID微升2.31<span class="fu">\%</span>。</span>
+<span id="cb75-44"><a href="#cb75-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-45"><a href="#cb75-45" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{诊断}：隶属度筛选过滤掉了少量高信息增益切片，但全量检索多出的切片并未转化为正确率；在当前31,100片规模下，筛选的时间收益（15.2ms/次）小于质量代价（1.66pp）。</span>
+<span id="cb75-46"><a href="#cb75-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-47"><a href="#cb75-47" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{验证}：12/16个模型的正确率差异为负但幅度不超过0.30pp；4个模型为正（Qwen3.8-27B <span class="ss">$-$</span>0.12、TinyGPT-V <span class="ss">$-$</span>0.28、SAR-GPT <span class="ss">$-$</span>0.06、MiniGPT-v2 <span class="ss">$-$</span>0.26，均为隶属度更高）。IG/ID的方向与正确率一致。</span>
+<span id="cb75-48"><a href="#cb75-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-49"><a href="#cb75-49" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{边界}：该权衡在31,100片规模上测得；全量检索耗时随规模线性增长，筛选的收益会随知识库扩大而上升，本文未做更大规模的验证。</span>
+<span id="cb75-50"><a href="#cb75-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-51"><a href="#cb75-51" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{启示}：在当前规模下，隶属度筛选应以「效率优先、质量可接受」定位；若业务对正确率更敏感，应保留全量兜底或提高slice<span class="fu">\_</span>k。</span>
+<span id="cb75-52"><a href="#cb75-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-53"><a href="#cb75-53" aria-hidden="true" tabindex="-1"></a><span class="kw">\subsubsection</span>{SAR-GPT的文本指标退化}</span>
+<span id="cb75-54"><a href="#cb75-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-55"><a href="#cb75-55" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{现象}：SAR-GPT正确率由61.90<span class="fu">\%</span>升至63.82<span class="fu">\%</span>（+1.92pp），但ROUGE-L由0.2943降至0.2630（<span class="ss">$-$</span>10.6<span class="fu">\%</span>）、BLEU-4由0.0689降至0.0458（<span class="ss">$-$</span>33.6<span class="fu">\%</span>）、METEOR由0.2620降至0.2555（<span class="ss">$-$</span>2.5<span class="fu">\%</span>）；答案平均长度由164.8字符增至223.1字符。</span>
+<span id="cb75-56"><a href="#cb75-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-57"><a href="#cb75-57" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{诊断}：SAR-GPT走两阶段后加工路径，文本模型把检索到的领域知识拼入答案，导致答案变长、措辞偏离标准答案；n-gram类指标对长度和词形敏感，长度增加会压低BLEU/ROUGE，而LLM判题更看重语义覆盖，因此出现「正确率升、n-gram降」的分化。</span>
+<span id="cb75-58"><a href="#cb75-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-59"><a href="#cb75-59" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{验证}：16个模型中SAR-GPT是唯一三项均为负的模型；其余15个模型的ROUGE-L有14个、METEOR有15个、BLEU-4有15个相对提升不低于10<span class="fu">\%</span>。同路径的TinyGPT-V、SkyEyeGPT、MiniGPT-v2、GeoChat均未出现三项全负。</span>
+<span id="cb75-60"><a href="#cb75-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-61"><a href="#cb75-61" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{边界}：该现象只出现在SAR-GPT一个模型、一条两阶段路径上；本文没有做「限制答案长度」或「固定模板」的对照，无法区分是路径问题还是模型问题。</span>
+<span id="cb75-62"><a href="#cb75-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-63"><a href="#cb75-63" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{启示}：正确率与n-gram指标不是同向指标，报告时应并列；对两阶段路径，建议同时报告答案长度，避免把「变长」误读为「变好」。</span>
+<span id="cb75-64"><a href="#cb75-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-65"><a href="#cb75-65" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">table</span>}[!htbp]</span>
+<span id="cb75-66"><a href="#cb75-66" aria-hidden="true" tabindex="-1"></a><span class="fu">\centering</span></span>
+<span id="cb75-67"><a href="#cb75-67" aria-hidden="true" tabindex="-1"></a><span class="fu">\caption</span>{预期之外的五类现象及其证据}</span>
+<span id="cb75-68"><a href="#cb75-68" aria-hidden="true" tabindex="-1"></a><span class="kw">\label</span>{<span class="ex">tab:chap6_unexpected</span>}</span>
+<span id="cb75-69"><a href="#cb75-69" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">tabular</span>}{p{3.2cm}p{5.2cm}p{5.2cm}}</span>
+<span id="cb75-70"><a href="#cb75-70" aria-hidden="true" tabindex="-1"></a><span class="fu">\toprule</span></span>
+<span id="cb75-71"><a href="#cb75-71" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{现象} <span class="op">&amp;</span> <span class="fu">\textbf</span>{关键证据} <span class="op">&amp;</span> <span class="fu">\textbf</span>{边界/启示} <span class="fu">\\</span></span>
+<span id="cb75-72"><a href="#cb75-72" aria-hidden="true" tabindex="-1"></a><span class="fu">\midrule</span></span>
+<span id="cb75-73"><a href="#cb75-73" aria-hidden="true" tabindex="-1"></a>移除先验知识反升 <span class="op">&amp;</span> 平均+1.38pp，14升2平，0.00~+2.76pp <span class="op">&amp;</span> 范例充分时成立；先验知识作为可选项 <span class="fu">\\</span></span>
+<span id="cb75-74"><a href="#cb75-74" aria-hidden="true" tabindex="-1"></a>小上下文直接注入崩坏 <span class="op">&amp;</span> TinyGPT-V 0.06<span class="fu">\%</span>；SAR-GPT 23.84<span class="fu">\%</span> vs 61.90<span class="fu">\%</span> <span class="op">&amp;</span> SkyEye +3.68、GeoChat +1.96为例外；8,192为分配阈值 <span class="fu">\\</span></span>
+<span id="cb75-75"><a href="#cb75-75" aria-hidden="true" tabindex="-1"></a>微调—检索替代趋势 <span class="op">&amp;</span> GeoVista +11.54<span class="ss">$</span><span class="sc">\rightarrow</span><span class="ss">-$</span>1.64；SAR-GPT +27.56<span class="ss">$</span><span class="sc">\rightarrow</span><span class="ss">$</span>+6.56 <span class="op">&amp;</span> 5对模型、单次运行；corr(G0,增益)=<span class="ss">$-$</span>0.820 <span class="fu">\\</span></span>
+<span id="cb75-76"><a href="#cb75-76" aria-hidden="true" tabindex="-1"></a>隶属度筛选权衡 <span class="op">&amp;</span> 41.0 vs 56.2ms；1.66pp；88.8<span class="fu">\%</span> <span class="op">&amp;</span> 31,100片规模；规模越大越有利 <span class="fu">\\</span></span>
+<span id="cb75-77"><a href="#cb75-77" aria-hidden="true" tabindex="-1"></a>SAR-GPT文本退化 <span class="op">&amp;</span> ROUGE-L <span class="ss">$-$</span>10.6<span class="fu">\%</span>、BLEU-4 <span class="ss">$-$</span>33.6<span class="fu">\%</span>、长度164.8<span class="ss">$</span><span class="sc">\rightarrow</span><span class="ss">$</span>223.1 <span class="op">&amp;</span> 唯一三项全负；正确率+1.92pp <span class="fu">\\</span></span>
+<span id="cb75-78"><a href="#cb75-78" aria-hidden="true" tabindex="-1"></a><span class="fu">\bottomrule</span></span>
+<span id="cb75-79"><a href="#cb75-79" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">tabular</span>}</span>
+<span id="cb75-80"><a href="#cb75-80" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">table</span>}</span></code></pre></div>
+<hr />
+<h2 id="五专项二目标-4-的逐模型证据表可粘贴">五、专项二：目标 4 的逐模型证据表（可粘贴）</h2>
+<p><strong>插入位置</strong>：6.2.2 节「跨模型对比」段之后。表号会顺延，正文用 <code>\ref</code> 引用。</p>
+<div class="sourceCode" id="cb76"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">table</span>}[!htbp]</span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a><span class="fu">\centering</span></span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a><span class="fu">\caption</span>{16个模型G0到G1的文本指标相对变化（<span class="fu">\%</span>）}</span>
+<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a><span class="kw">\label</span>{<span class="ex">tab:chap6_textquality</span>}</span>
+<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a><span class="fu">\small</span></span>
+<span id="cb76-6"><a href="#cb76-6" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">tabular</span>}{lccc}</span>
+<span id="cb76-7"><a href="#cb76-7" aria-hidden="true" tabindex="-1"></a><span class="fu">\toprule</span></span>
+<span id="cb76-8"><a href="#cb76-8" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{模型} <span class="op">&amp;</span> <span class="fu">\textbf</span>{ROUGE-L} <span class="op">&amp;</span> <span class="fu">\textbf</span>{METEOR} <span class="op">&amp;</span> <span class="fu">\textbf</span>{BLEU-4} <span class="fu">\\</span></span>
+<span id="cb76-9"><a href="#cb76-9" aria-hidden="true" tabindex="-1"></a><span class="fu">\midrule</span></span>
+<span id="cb76-10"><a href="#cb76-10" aria-hidden="true" tabindex="-1"></a>Doubao-Seed-2.0-mini <span class="op">&amp;</span> +48.9 <span class="op">&amp;</span> +44.8 <span class="op">&amp;</span> +165.5 <span class="fu">\\</span></span>
+<span id="cb76-11"><a href="#cb76-11" aria-hidden="true" tabindex="-1"></a>Qwen3.8-27B <span class="op">&amp;</span> +157.7 <span class="op">&amp;</span> +29.3 <span class="op">&amp;</span> +569.1 <span class="fu">\\</span></span>
+<span id="cb76-12"><a href="#cb76-12" aria-hidden="true" tabindex="-1"></a>InternVL3.5-8B <span class="op">&amp;</span> +63.4 <span class="op">&amp;</span> +46.1 <span class="op">&amp;</span> +166.3 <span class="fu">\\</span></span>
+<span id="cb76-13"><a href="#cb76-13" aria-hidden="true" tabindex="-1"></a>Qwen2.5-VL-3B <span class="op">&amp;</span> +31.9 <span class="op">&amp;</span> +19.4 <span class="op">&amp;</span> +131.0 <span class="fu">\\</span></span>
+<span id="cb76-14"><a href="#cb76-14" aria-hidden="true" tabindex="-1"></a>InternVL3-8B <span class="op">&amp;</span> +43.5 <span class="op">&amp;</span> +38.2 <span class="op">&amp;</span> +152.6 <span class="fu">\\</span></span>
+<span id="cb76-15"><a href="#cb76-15" aria-hidden="true" tabindex="-1"></a>InternVL2.5-8B <span class="op">&amp;</span> +3.8 <span class="op">&amp;</span> +27.1 <span class="op">&amp;</span> +45.1 <span class="fu">\\</span></span>
+<span id="cb76-16"><a href="#cb76-16" aria-hidden="true" tabindex="-1"></a>GeoVista-7B <span class="op">&amp;</span> +62.0 <span class="op">&amp;</span> +11.1 <span class="op">&amp;</span> +235.2 <span class="fu">\\</span></span>
+<span id="cb76-17"><a href="#cb76-17" aria-hidden="true" tabindex="-1"></a>RS-HyRe-R1 <span class="op">&amp;</span> +34.9 <span class="op">&amp;</span> +21.9 <span class="op">&amp;</span> +140.5 <span class="fu">\\</span></span>
+<span id="cb76-18"><a href="#cb76-18" aria-hidden="true" tabindex="-1"></a>ImageRAG <span class="op">&amp;</span> +10.7 <span class="op">&amp;</span> +22.0 <span class="op">&amp;</span> +52.9 <span class="fu">\\</span></span>
+<span id="cb76-19"><a href="#cb76-19" aria-hidden="true" tabindex="-1"></a>Qwen2.5-VL-7B <span class="op">&amp;</span> +98.5 <span class="op">&amp;</span> +26.6 <span class="op">&amp;</span> +374.5 <span class="fu">\\</span></span>
+<span id="cb76-20"><a href="#cb76-20" aria-hidden="true" tabindex="-1"></a>GeoChat-7B <span class="op">&amp;</span> +28.9 <span class="op">&amp;</span> +50.8 <span class="op">&amp;</span> +101.0 <span class="fu">\\</span></span>
+<span id="cb76-21"><a href="#cb76-21" aria-hidden="true" tabindex="-1"></a>TinyGPT-V <span class="op">&amp;</span> +26.6 <span class="op">&amp;</span> +53.9 <span class="op">&amp;</span> +90.7 <span class="fu">\\</span></span>
+<span id="cb76-22"><a href="#cb76-22" aria-hidden="true" tabindex="-1"></a>SkyEyeGPT <span class="op">&amp;</span> +41.7 <span class="op">&amp;</span> +70.6 <span class="op">&amp;</span> +105.5 <span class="fu">\\</span></span>
+<span id="cb76-23"><a href="#cb76-23" aria-hidden="true" tabindex="-1"></a>MiniGPT-v2 <span class="op">&amp;</span> +14.7 <span class="op">&amp;</span> +54.9 <span class="op">&amp;</span> +73.1 <span class="fu">\\</span></span>
+<span id="cb76-24"><a href="#cb76-24" aria-hidden="true" tabindex="-1"></a>DeepSeek-Flash <span class="op">&amp;</span> +95.8 <span class="op">&amp;</span> +25.8 <span class="op">&amp;</span> +336.3 <span class="fu">\\</span></span>
+<span id="cb76-25"><a href="#cb76-25" aria-hidden="true" tabindex="-1"></a>SAR-GPT <span class="op">&amp;</span> <span class="ss">$-$</span>10.6 <span class="op">&amp;</span> <span class="ss">$-$</span>2.5 <span class="op">&amp;</span> <span class="ss">$-$</span>33.6 <span class="fu">\\</span></span>
+<span id="cb76-26"><a href="#cb76-26" aria-hidden="true" tabindex="-1"></a><span class="fu">\midrule</span></span>
+<span id="cb76-27"><a href="#cb76-27" aria-hidden="true" tabindex="-1"></a><span class="ss">$</span><span class="sc">\geq</span><span class="ss">$</span>10<span class="fu">\%</span>的模型数 <span class="op">&amp;</span> 14/16 <span class="op">&amp;</span> 15/16 <span class="op">&amp;</span> 15/16 <span class="fu">\\</span></span>
+<span id="cb76-28"><a href="#cb76-28" aria-hidden="true" tabindex="-1"></a><span class="fu">\bottomrule</span></span>
+<span id="cb76-29"><a href="#cb76-29" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">tabular</span>}</span>
+<span id="cb76-30"><a href="#cb76-30" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">table</span>}</span></code></pre></div>
+<p><strong>配套正文</strong>（紧接表后）：</p>
+<pre><code>由表\ref{tab:chap6_textquality}，ROUGE-L、METEOR、BLEU-4相对提升不低于10%的模型分别为14、15、15个，均超过半数；SAR-GPT是唯一三项均为负的模型，其正确率仍提升1.92个百分点。该例外与两阶段后加工导致的答案长度增加同向，详见6.6.2节第5条。</code></pre>
+<hr />
+<h2 id="六专项三数据集划分披露段可粘贴">六、专项三：数据集划分披露段（可粘贴）</h2>
+<p><strong>插入位置</strong>：3.1.3 节末尾。</p>
+<div class="sourceCode" id="cb78"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>需要说明本文划分的实际隔离层级。三个子集按问答行分层随机采样生成：训练集155,375行、验证集5,000行、测试集20,000行。问答对层面，验证集有4,946/5,000（98.92<span class="fu">\%</span>）未在训练集中出现；问题层面，验证集4,788个唯一问题中有1,989个（41.54<span class="fu">\%</span>）在训练集中出现过；图像层面，验证集4,444张图片中有4,442张（99.95<span class="fu">\%</span>）同时出现在训练集，测试集13,055张中有13,046张（99.93<span class="fu">\%</span>）同时出现在训练集。因此本文的评测设置是<span class="fu">\emph</span>{问题级留出}，不是场景级或图像级留出；本文报告的是同图不同问的问题级泛化能力，绝对正确率仅用于同一划分下的横向比较。跨场景泛化性能需要在按图像或场景分组重划的数据上另行评测，这是本文的实验边界之一。</span></code></pre></div>
+<p><strong>同步在 6.6.2 局限性中保留一条</strong>（与 P0-1 的同步改一致）。</p>
+<hr />
+<h2 id="七专项四nfr-1-与-17-条验收改写可粘贴">七、专项四：NFR-1 与 17 条验收改写（可粘贴）</h2>
+<h3 id="nfr-1-拆两口径">7.1 NFR-1 拆两口径</h3>
+<div class="sourceCode" id="cb79"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\item</span> <span class="fu">\textbf</span>{NFR-1 检索响应}：纯向量检索阶段平均耗时<span class="ss">$</span><span class="sc">\leq</span><span class="ss">$</span>0.05秒/次（实测41.0ms，5,000条批量统计）；在线端到端检索平均耗时<span class="ss">$</span><span class="sc">\leq</span><span class="ss">$</span>0.25秒（实测207ms，含阶段0知识库检索、查询嵌入与调度）。两项指标分别对应批处理与在线交互两个口径，不合并报告。</span></code></pre></div>
+<h3 id="验收结论改写">7.2 验收结论改写</h3>
+<div class="sourceCode" id="cb80"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>17条用例均执行。其中4条可判为完整通过（按验收记录逐条判定），11条部分验证（仅验证了主路径或界面可见性），2条（论文编号TC-16、TC-17）以第六章离线结果替代在线验证。按「通过或部分通过」计为17/17；完整通过率为4/17。逐条证据见附录D与验收记录acceptance<span class="fu">\_</span>result.json；论文编号与验收记录的编号映射见表7.3的「验收编号」列。</span></code></pre></div>
+<h3 id="表-7.3-增加实际结果证据列">7.3 表 7.3 增加「实际结果/证据」列</h3>
+<div class="sourceCode" id="cb81"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">tabular</span>}{p{1.0cm}p{2.6cm}p{4.2cm}p{4.2cm}p{2.4cm}}</span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a><span class="fu">\toprule</span></span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a><span class="fu">\textbf</span>{编号} <span class="op">&amp;</span> <span class="fu">\textbf</span>{覆盖需求} <span class="op">&amp;</span> <span class="fu">\textbf</span>{测试步骤} <span class="op">&amp;</span> <span class="fu">\textbf</span>{实际结果/证据} <span class="op">&amp;</span> <span class="fu">\textbf</span>{结论} <span class="fu">\\</span></span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a><span class="fu">\midrule</span></span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>TC-1 <span class="op">&amp;</span> FR-1 <span class="op">&amp;</span> 打开模型下拉，选择7个模型 <span class="op">&amp;</span> 选项数=7，切换成功=True <span class="op">&amp;</span> 完整通过 <span class="fu">\\</span></span>
+<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb81-7"><a href="#cb81-7" aria-hidden="true" tabindex="-1"></a>TC-16 <span class="op">&amp;</span> NFR-1/2/4 <span class="op">&amp;</span> 第六章表6.10/6.13 <span class="op">&amp;</span> 离线5,000条结果，非在线 <span class="op">&amp;</span> 引用验证 <span class="fu">\\</span></span>
+<span id="cb81-8"><a href="#cb81-8" aria-hidden="true" tabindex="-1"></a>TC-17 <span class="op">&amp;</span> NFR-3 <span class="op">&amp;</span> 第六章表6.10 <span class="op">&amp;</span> 离线5,000条结果，非在线 <span class="op">&amp;</span> 引用验证 <span class="fu">\\</span></span>
+<span id="cb81-9"><a href="#cb81-9" aria-hidden="true" tabindex="-1"></a><span class="fu">\bottomrule</span></span>
+<span id="cb81-10"><a href="#cb81-10" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">tabular</span>}</span></code></pre></div>
+<h3 id="结论段改写">7.4 结论段改写</h3>
+<div class="sourceCode" id="cb82"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>原型系统实现了全部高优先级功能需求。其中FR-3的界面参数在同一会话内保留、新建会话恢复默认值，这一行为与7.7.1节的参数作用域定义一致；FR-11的异常路径在损坏图片与端点不可达两种场景下均按预期降级，未出现崩溃。受在线验收条件限制，11条用例为部分验证，2条以第六章离线结果替代，完整通过率为4/17。</span></code></pre></div>
+<hr />
+<h2 id="八三层前后遵从性核对表">八、三层「前后遵从性」核对表</h2>
+<h3 id="第一层目标-章节-结论">8.1 第一层：目标 → 章节 → 结论</h3>
+<table>
+<thead>
+<tr class="header">
+<th>第一章承诺</th>
+<th>承载章节</th>
+<th>结论章对应</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>目标1：三类候选要素与贡献度</td>
+<td>3.2、6.3、6.6.2</td>
+<td>结论第1条</td>
+<td>闭环；需补 6.6.2</td>
+</tr>
+<tr class="even">
+<td>目标2：15万条→3万切片</td>
+<td>第四章</td>
+<td>结论第3条</td>
+<td>闭环；修附录算术</td>
+</tr>
+<tr class="odd">
+<td>目标3：命中率70%、耗时降20%</td>
+<td>第五章、6.4</td>
+<td>结论第4条</td>
+<td>闭环；拆41ms/207ms</td>
+</tr>
+<tr class="even">
+<td>目标4：16模型泛化、文本质量</td>
+<td>6.2、6.2.2</td>
+<td>结论第2条</td>
+<td>补表即可闭环</td>
+</tr>
+<tr class="odd">
+<td>原型系统开发与验收</td>
+<td>第七章</td>
+<td><strong>无对应结论</strong></td>
+<td>补一条结论（P1-70）</td>
+</tr>
+<tr class="even">
+<td>意图识别</td>
+<td>2.5.2、5.3</td>
+<td>结论以「语义补全」概括</td>
+<td>补操作化定义（P0-2）</td>
+</tr>
+<tr class="odd">
+<td>创新点</td>
+<td>1.4承诺「概括创新点」</td>
+<td>结论章无「创新点」小节</td>
+<td>补3条或删承诺（P2-36）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="第二层术语与符号">8.2 第二层：术语与符号</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>术语/符号</th>
+<th>出现的不同写法</th>
+<th>统一建议</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>优质Prompt</td>
+<td>优质Prompt、增强Prompt、动态语义重构框架</td>
+<td>优质Prompt=静态三类成分；增强Prompt=检索后构造；删「动态语义重构」</td>
+</tr>
+<tr class="even">
+<td>语义补全</td>
+<td>语义补全、智能语义增强、语义重构</td>
+<td>统一「语义补全」</td>
+</tr>
+<tr class="odd">
+<td>知识库</td>
+<td>切片库、RAG知识库、文档知识库</td>
+<td>阶段0=文档知识库；阶段1=切片库</td>
+</tr>
+<tr class="even">
+<td>阈值</td>
+<td>τ、θ、fit_threshold、Φ*</td>
+<td>τ=Softmax温度0.02；θ=fit_threshold=0.25；删Φ*</td>
+</tr>
+<tr class="odd">
+<td>检索路径</td>
+<td>三阶段串行、双路混合、隶属度驱动</td>
+<td>统一「隶属度驱动的三阶段串行检索」</td>
+</tr>
+<tr class="even">
+<td>注入路径</td>
+<td>直接注入、两阶段后加工、two-stage refinement</td>
+<td>统一「直接注入/两阶段后加工」</td>
+</tr>
+<tr class="odd">
+<td>KMeans</td>
+<td>KMeans、K-Means</td>
+<td>首次「K-Means（KMeans）」，其后固定一种</td>
+</tr>
+<tr class="even">
+<td>Prompt</td>
+<td>Prompt、提示词</td>
+<td>首次「Prompt（提示词）」，其后固定一种</td>
+</tr>
+</tbody>
+</table>
+<h3 id="第三层格式与引用">8.3 第三层：格式与引用</h3>
+<table>
+<thead>
+<tr class="header">
+<th>检查项</th>
+<th>结果</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>交叉引用</td>
+<td>64处 <code>\ref/\eqref</code> 对应50个 <code>\newlabel</code>，0 undefined</td>
+<td>保持；新增表后用 <code>\ref</code></td>
+</tr>
+<tr class="even">
+<td>图表清单</td>
+<td>34表/14图，<code>lot/lof</code> 完全一致</td>
+<td>保持；新增表后重编译两遍</td>
+</tr>
+<tr class="odd">
+<td>参考文献</td>
+<td>50条全部被引、顺序正确、无重复；<code>ref.bib</code> 4条未引</td>
+<td>删除或补引未用条目</td>
+</tr>
+<tr class="even">
+<td>三线表</td>
+<td>34表全部 booktabs，无竖线</td>
+<td>保持</td>
+</tr>
+<tr class="odd">
+<td>结论编号</td>
+<td><code>.1 总结</code>、<code>.2 展望</code></td>
+<td>改 <code>\section*</code>（P0-18）</td>
+</tr>
+<tr class="even">
+<td>Overfull</td>
+<td>16处；1处134.99pt裁切、2处≥50pt入白边</td>
+<td>按P0-19/P1-76~80处理</td>
+</tr>
+<tr class="odd">
+<td>正确率单位</td>
+<td>0–1与百分数两套</td>
+<td>统一百分数（P1-81）</td>
+</tr>
+<tr class="even">
+<td>摘要字数</td>
+<td>中文约797字、英文约507词</td>
+<td>正常</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="九无源数据清单只列出不替换">九、无源数据清单（只列出，不替换）</h2>
+<p>以下数字/表述在论文中出现，但在仓库源数据、验收记录或代码中找不到可复算依据。<strong>不要用推测值替换；要么补证据，要么删数字改定性。</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>位置</th>
+<th>表述</th>
+<th>缺失的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>U-01</td>
+<td><code>chap_Model...:381</code></td>
+<td>「8,192 tokens 实测界线」</td>
+<td>无同一模型不同上下文预算的交叉实验；8,192来自部署配置</td>
+</tr>
+<tr class="even">
+<td>U-02</td>
+<td><code>chap_Model...:720</code></td>
+<td>「约10-12艘船停靠码头」及两个模型判为 asphalt/carpet 的抽查例</td>
+<td>无样本id、图像路径、逐条记录</td>
+</tr>
+<tr class="odd">
+<td>U-03</td>
+<td><code>chap_Model...:15</code></td>
+<td>昇腾910B4-1「多卡」、单卡64GB HBM、32核CPU</td>
+<td>无硬件清单/日志</td>
+</tr>
+<tr class="even">
+<td>U-04</td>
+<td><code>chap_Model...:38</code></td>
+<td>vLLM 0.23.0、vllm-ascend 0.23.0</td>
+<td>本机未安装vLLM，仓库无版本日志</td>
+</tr>
+<tr class="odd">
+<td>U-05</td>
+<td><code>chap_Model...:44,528</code></td>
+<td>「五类范式」</td>
+<td>表6.2实际7类标签，无归并表</td>
+</tr>
+<tr class="even">
+<td>U-06</td>
+<td><code>chap_Model...:63</code></td>
+<td>DeepSeek-Flash写作「多模态大模型」</td>
+<td><code>agent_registry.py:37</code> 与其文本模型定位冲突；配置又称多模态</td>
+</tr>
+<tr class="odd">
+<td>U-07</td>
+<td><code>chap_Prototype...:327</code></td>
+<td>μmax=0.72</td>
+<td>验收JSON只有0.5517/0.2162/0.3609</td>
+</tr>
+<tr class="even">
+<td>U-08</td>
+<td><code>chap_Prototype...:290</code></td>
+<td>首token 1<sub>2秒、完整推理5</sub>15秒</td>
+<td>验收未记录首token；总耗时14/22/22/74s</td>
+</tr>
+<tr class="odd">
+<td>U-09</td>
+<td><code>chap_Prototype...:290</code></td>
+<td>逐token流式</td>
+<td>代码用 <code>stream_mode="values"</code>，状态级；前端用 <code>placeholder.markdown</code></td>
+</tr>
+<tr class="even">
+<td>U-10</td>
+<td><code>chap_Prototype...:209</code></td>
+<td>「定期扫描新增数据目录」</td>
+<td>仓库无定时器/扫描器，只有手动CLI</td>
+</tr>
+<tr class="odd">
+<td>U-11</td>
+<td><code>chap_Prototype...:230</code></td>
+<td>「状态文件原子写入」</td>
+<td><code>resume_any_eval.py</code> 直接 <code>to_csv</code>，无临时文件+重命名</td>
+</tr>
+<tr class="even">
+<td>U-12</td>
+<td><code>chap_summary.tex:45</code></td>
+<td>「降低使用门槛」</td>
+<td>无用户研究、无非专业用户查询集</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十代码侧配套修改不改论文数字只保证可复现">十、代码侧配套修改（不改论文数字，只保证可复现）</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>文件:行</th>
+<th>现状</th>
+<th>改法</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C-01</td>
+<td><code>agent/rag/core/config.py:119</code></td>
+<td>默认 <code>SAR-VQA-180375.csv</code>（含val/test）</td>
+<td>改 <code>dataset_split/train.csv</code>，或加155,375断言</td>
+<td>防知识库泄漏；P0-16</td>
+</tr>
+<tr class="even">
+<td>C-02</td>
+<td><code>config/chroma.yml:7-11</code></td>
+<td>注释写「top-1」「不消费slice_k」</td>
+<td>改「S内top slice_k」</td>
+<td>与论文/实现一致</td>
+</tr>
+<tr class="odd">
+<td>C-03</td>
+<td><code>config/chroma.yml:50</code></td>
+<td>注释写「JL1 3,050条」</td>
+<td>改「JL1 19,060片/50簇」</td>
+<td>数据口径</td>
+</tr>
+<tr class="even">
+<td>C-04</td>
+<td><code>agent/rag/services/membership_service.py:417</code></td>
+<td>docstring写「固定top-1」</td>
+<td>改「S内top slice_k」</td>
+<td>与实现一致</td>
+</tr>
+<tr class="odd">
+<td>C-05</td>
+<td><code>agent/mainagent.py:56</code></td>
+<td>默认 <code>load_system_prompts_wof()</code></td>
+<td>二选一：改 <code>load_system_prompts()</code> 并重跑验收；或论文按P0-12改写</td>
+<td>论文/系统一致</td>
+</tr>
+<tr class="even">
+<td>C-06</td>
+<td><code>agent/data/rebuild_vector_stores.py:63-115</code></td>
+<td>源文件MD5跳过+全量重建</td>
+<td>若论文保留「增量」表述，需实现内容哈希+upsert/delete；否则按P0-15改写</td>
+<td>论文/系统一致</td>
+</tr>
+<tr class="odd">
+<td>C-07</td>
+<td><code>agent/rag/builders/slice_builder.py:180</code></td>
+<td><code>build_all()</code> 只建Chroma，不聚类/切片</td>
+<td>先调 <code>build_sar_slice()</code>；或文档化离线命令</td>
+<td>新环境可复现</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="十一落地顺序与编译验证">十一、落地顺序与编译验证</h2>
+<h3 id="建议顺序按被打回风险-改动成本排序">11.1 建议顺序（按「被打回风险 × 改动成本」排序）</h3>
+<ol type="1">
+<li><strong>先修形式硬伤（半天）</strong>：P0-17 成果页、P0-18 结论编号、P0-19 第7章裁切、P1-76~80 表格溢出。这几条不改，送审直接被标记。</li>
+<li><strong>再修科学性口径（1~2天）</strong>：P0-1 划分与盲测、P0-2 意图识别、P0-3 指标口径、P0-4 替代因果、P0-5 8,192、P0-6 G0标签、P0-8 G0/G1非同期。这七条决定答辩时能不能守住核心结论。</li>
+<li><strong>补证据与闭环（1天）</strong>：P0-7 目标4表、P0-20 附录算术、专项一 6.6.2、专项二 16模型表、专项三 划分披露。</li>
+<li><strong>系统章与复现（1天）</strong>：P0-12 默认Prompt、P0-13 17条验收、P0-14 FR-3、P0-15 增量、P0-16 配置路径、P1-61~75。</li>
+<li><strong>P1/P2 清扫（1~2天）</strong>：按章表格逐条落地。</li>
+<li><strong>编译与复核（半天）</strong>：见下。</li>
+</ol>
+<h3 id="编译命令">11.2 编译命令</h3>
+<div class="sourceCode" id="cb83"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;C:/Users/戴威/Desktop/study/毕设/意图识别/毕业论文/面向意图识别的遥感问答语义补全研究-戴威-ZF2221119&quot;</span></span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a><span class="ex">xelatex</span> <span class="at">-interaction</span><span class="op">=</span>nonstopmode main.tex</span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a><span class="ex">bibtex</span> main</span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a><span class="ex">xelatex</span> <span class="at">-interaction</span><span class="op">=</span>nonstopmode main.tex</span>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a><span class="ex">xelatex</span> <span class="at">-interaction</span><span class="op">=</span>nonstopmode main.tex</span></code></pre></div>
+<h3 id="编译后必查">11.3 编译后必查</h3>
+<ul>
+<li><code>main.log</code> 中 <code>Reference ... undefined</code>、<code>Citation ... undefined</code> 必须为 0。</li>
+<li><code>Overfull \hbox</code> 列表中，134.99pt 与 50.84pt 两条必须消失；新增表不得引入新的裁切。</li>
+<li><code>main.toc</code> 中结论小节必须是 <code>\numberline {6.1}</code> 之类，不能再出现 <code>.1/.2</code>。</li>
+<li><code>main.lot</code>/<code>main.lof</code> 条目数 = 正文 <code>table</code>/<code>figure</code> 数；新增表后必须重编译两遍。</li>
+<li>PDF 页数变化后，封面、目录、页眉、页码是否仍连续；第 92 页不再有右侧裁切。</li>
+<li>随机抽 3 页（含 1 页宽表、1 页图、1 页公式）目视检查：表格不越界、图不模糊、公式编号连续。</li>
+</ul>
+<h3 id="交付前最后一遍口径三问">11.4 交付前最后一遍「口径三问」</h3>
+<p>对每一处改过的数字/结论问三句：</p>
+<ol type="1">
+<li>这个数字能不能在源文件里复算出来？（能→保留；不能→进无源数据清单）</li>
+<li>这个结论的主语是「本文实测」还是「引用文献」？（分清，不要混写）</li>
+<li>这个表述在答辩时被追问「证据呢」，能不能一页翻到？（不能→改成边界表述）</li>
+</ol>
+<hr />
+<p><em>本报告为当前论文的唯一版本复查记录，不含任何版本对比；所有建议均以「不改实测数字、只改口径与表述」为前提。</em></p>
+</body>
+</html>

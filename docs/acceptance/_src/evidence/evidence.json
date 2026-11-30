@@ -1,0 +1,419 @@
+{
+  "project": {
+    "name": "面向意图识别的遥感问答语义补全原型系统",
+    "short_name": "SARVQA-RAG 原型系统",
+    "version": "V1.0",
+    "acceptance_object": "agent/mainapp.py（Streamlit 在线原型）",
+    "out_of_scope": "第 7.4 节离线工程化脚本（知识库增量更新、批量推理、断点续跑）",
+    "date": "2026-10-17",
+    "author": "戴威",
+    "student_id": "ZF2221119",
+    "organization": "北京航空航天大学"
+  },
+  "environment": {
+    "os": "Windows 11 Home China 10.0.26300",
+    "python": "3.14.4",
+    "pytorch": "2.11.0+cu130",
+    "vllm": "0.23.0",
+    "vllm_ascend": "0.23.0",
+    "streamlit": "1.57.0",
+    "embedding_model": "BAAI/bge-small-en-v1.5（384 维，本地 HuggingFace）",
+    "embedding_device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "inference_hardware": "华为昇腾 910B4-1 加速卡 / vLLM（192.168.0.253）/ ARK 云服务",
+    "browser": "Chromium（Playwright headless）",
+    "test_dates": "2026-10-16 至 2026-10-17（真机验收）；NFR-6 补测 2026-10-17"
+  },
+  "nfr": [
+    {
+      "id": "NFR-1",
+      "name": "检索性能",
+      "metric": "单次检索平均耗时 ≤ 0.05 秒/次",
+      "measured": "0.041 秒/次（41.0 ms）",
+      "status": "达标",
+      "method": "val 验证集 5,000 条全量执行隶属度检索，统计平均耗时；2026-10-16 第二轮重测",
+      "source": "docs/reports/2026-10-16-论文全面复查-照做版-第二轮.md:169-183",
+      "note": "生产同款入口；较旧口径 0.056 秒/次下降 27.1%"
+    },
+    {
+      "id": "NFR-2",
+      "name": "检索命中率",
+      "metric": "隶属度命中率 ≥ 70%",
+      "measured": "88.8%（4,442/5,000）",
+      "status": "达标",
+      "method": "val 验证集 5,000 条全量统计 μ_max ≥ fit_threshold 的比例；2026-10-16 第二轮重测",
+      "source": "docs/reports/2026-10-16-论文全面复查-照做版-第二轮.md:169",
+      "note": "生产日志同期 87.3% 互证"
+    },
+    {
+      "id": "NFR-3",
+      "name": "检索质量代价",
+      "metric": "相对全量切片检索的正确率代价 ≤ 3 个百分点",
+      "measured": "1.66 个百分点（0.6073 vs 0.6238）",
+      "status": "达标",
+      "method": "15 个模型的 G1 与 G1 降级两种检索路径逐模型对比，取平均正确率差值",
+      "source": "docs/reports/2026-09-30-论文修改-照做版.md:690-713（表 6.13）",
+      "note": "15 模型矩阵口径，与在线 UI 的 7 模型口径不同，引用时不得混写"
+    },
+    {
+      "id": "NFR-4",
+      "name": "知识库规模",
+      "metric": "支持 ≥ 3 万切片规模的在线检索",
+      "measured": "31,100 个 SAR-TEXT 切片",
+      "status": "达标",
+      "method": "Chroma sar_slices_collection 聚类簇 0-49 的切片计数；在线库以 Chroma 查询为准",
+      "source": "docs/reports/2026-09-30-论文修改-照做版.md:876-880；agent/chroma_db/chroma.sqlite3",
+      "note": "同一 collection 另有 JL1 簇 50-99 共 19,060 条，合计 50,160 条；JL1 属另一数据集，不计入本验收口径"
+    },
+    {
+      "id": "NFR-5",
+      "name": "模型接入数量",
+      "metric": "支持 ≥ 4 个多模态模型与 ≥ 2 个文本模型在线切换",
+      "measured": "4 个多模态 + 3 个文本 = 7 个",
+      "status": "达标",
+      "method": "mainapp 侧边栏模型下拉框计数与 agent_registry 注册表核对",
+      "source": "agent/agent_registry.py:17-48",
+      "note": "多模态：Doubao Seed 2.0 Mini、InternVL3.5-8B、InternVL2-8B、TinyGPT-V；文本：Doubao 1.5 Lite 标签、Qwen3-Max、Qwen3.7-Plus"
+    },
+    {
+      "id": "NFR-6",
+      "name": "首响延迟",
+      "metric": "首 token 输出 ≤ 2 秒",
+      "measured": "模型端点 p50 0.415 秒、p95 0.663 秒、最大 0.663 秒（10 次）；整链首 token 未复测",
+      "status": "达标（模型端点代理测量）；整链待补测",
+      "method": "2026-10-17 对默认模型 Doubao Seed 2.0 Mini 的 OpenAI 兼容流式端点发起 10 次独立请求，记录首个 SSE chunk 到达时间；提示词为单轮短问题，max_tokens=1",
+      "source": "docs/acceptance/_src/evidence/nfr6_first_token.json",
+      "note": "检索阶段实测均值 0.041 秒，整链首 token 预算尚有余量；但 UI→检索→模型整链未在本轮仪器化测量，结论按代理指标表述"
+    },
+    {
+      "id": "NFR-7",
+      "name": "会话健壮性",
+      "metric": "单轮异常不中断会话；运行期参数不残留至下一轮",
+      "measured": "参数恢复与异常不中断已验证（TC-5、TC-14、TC-15）；并发多会话隔离未测",
+      "status": "部分验证",
+      "method": "真机用例执行 + 代码审查",
+      "source": "agent/mainapp.py:405-438；agent/rag/services/membership_service.py:248-252, 372-375",
+      "note": "MembershipHybridService._current_session_id 为类级全局变量，并发多会话时存在统计串号风险；单用户顺序会话不受影响"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-1",
+      "name": "模型选择与切换",
+      "covers": ["FR-1"],
+      "priority": "高",
+      "preconditions": "系统已启动，默认模型为 Doubao Seed 2.0 Mini；模型端点可用。",
+      "steps": ["打开侧边栏“模型选择”下拉框", "选择 InternVL3.5-8B", "提交一个简单问题"],
+      "expected": "提示切换成功；界面显示新模型；后续回答由新模型产出。",
+      "actual": "模型下拉框共 7 项；切换成功，界面更新为 InternVL3.5-8B；后续回答正常。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-1", "shot_probe_internvl.png"],
+      "note": ""
+    },
+    {
+      "id": "TC-2",
+      "name": "模型切换失败时保持原模型",
+      "covers": ["FR-1"],
+      "priority": "高",
+      "preconditions": "系统已启动；存在一个端点不可达的模型配置。",
+      "steps": ["先正常切换到一个可用模型", "再尝试切换到不可用模型", "观察界面与后续提问"],
+      "expected": "切换失败时提示错误，保留原模型；会话仍可继续。",
+      "actual": "切换动作本身不报错、界面已切换；但“切换失败保持原模型”分支未能稳定构造——build_agent 不探测端点，端点不可达要到调用时才暴露（见 TC-15）。",
+      "status": "部分验证",
+      "evidence": ["acceptance_result.json#TC-2", "app.log"],
+      "note": "FR-1 的失败分支缺少可稳定复现的构造手段；建议增加端点预检或可注入的失败开关后补测"
+    },
+    {
+      "id": "TC-3",
+      "name": "文本模型遇到图片时给出降级提示",
+      "covers": ["FR-2"],
+      "priority": "中",
+      "preconditions": "系统已启动；当前存在待发送图片。",
+      "steps": ["将模型切换为文本模型（Doubao 1.5 Lite 标签 / Qwen3-Max / Qwen3.7-Plus）", "观察侧边栏提示"],
+      "expected": "出现“当前模型不支持图像，将仅用文本回答”的提示。",
+      "actual": "出现“⚠️ 当前模型不支持图像，将仅用文本回答。”提示；界面正常。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-3", "shot_tc3_textmodel.png"],
+      "note": ""
+    },
+    {
+      "id": "TC-4",
+      "name": "检索阈值调节改变命中判定",
+      "covers": ["FR-3"],
+      "priority": "高",
+      "preconditions": "系统已启动；存在一个 μ_max 介于 0.15 与 0.25 之间的库内问题。",
+      "steps": ["保持默认 fit_threshold=0.25，提交问题并记录判定", "将 fit_threshold 下调至 0.15", "提交同一问题并记录判定"],
+      "expected": "命中类别数增加；μ_max 与阈值对比随之变化；同一问题可由“降级”翻转为“命中”。",
+      "actual": "阈值 0.25→0.15：同一问题 μ_max=0.2162 由“降级”翻转为“命中”；阶段1 明细随之变化。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-4", "shot_tc4_threshold.png"],
+      "note": ""
+    },
+    {
+      "id": "TC-5",
+      "name": "运行期参数不污染后续轮次",
+      "covers": ["FR-3", "NFR-7"],
+      "priority": "高",
+      "preconditions": "系统已启动。",
+      "steps": ["调整 fit_threshold 并提问一轮", "新建会话或以默认参数再次提问", "查看侧边栏阈值显示"],
+      "expected": "运行期参数已恢复，未污染默认配置与后续轮次。",
+      "actual": "调参提问后新开会话，侧栏仍显示 0.25；参数恢复生效。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-5"],
+      "note": ""
+    },
+    {
+      "id": "TC-6",
+      "name": "库内问题走命中路径",
+      "covers": ["FR-4"],
+      "priority": "高",
+      "preconditions": "系统已启动；问题属于知识库常见场景。",
+      "steps": ["提交库内常见场景问题", "查看侧边栏“本次检索过程”", "展开阶段0与阶段1"],
+      "expected": "显示“隶属度命中 μ_max=… ≥ 0.25”；阶段1 可见归属类别明细与阶段耗时。",
+      "actual": "侧栏显示“✅ 隶属度命中 μ_max=0.5517 ≥ 0.25”；阶段1 展开见“归属语境分类 2 个，max μ=0.5517”。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-6", "acceptance_result.json#TC-6b", "shot_tc6_hit.png"],
+      "note": "阶段1 明细表由 st.dataframe 渲染，单元格文本不进 DOM，以表头文本为判据"
+    },
+    {
+      "id": "TC-7",
+      "name": "库外问题走降级路径",
+      "covers": ["FR-4"],
+      "priority": "高",
+      "preconditions": "系统已启动；问题不属于知识库常见场景，所有类别 μ 均低于阈值。",
+      "steps": ["提交库外新场景问题", "查看侧边栏判定", "展开阶段2"],
+      "expected": "显示“未命中 → 降级切片检索”；阶段2 展示保留切片数与各 slice_id 得分。",
+      "actual": "侧栏显示“🔄 未命中 → 降级切片检索 μ_max=0.2162 < 0.25”；阶段2 展示 10 条切片与得分。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-7", "shot_tc7_fallback.png"],
+      "note": ""
+    },
+    {
+      "id": "TC-8",
+      "name": "会话级统计随会话隔离",
+      "covers": ["FR-5"],
+      "priority": "中",
+      "preconditions": "系统已启动；存在至少两个会话。",
+      "steps": ["在会话A连续提问若干轮", "查看“会话统计”的命中率与平均检索耗时", "切换到会话B并再次查看"],
+      "expected": "命中率=命中数/总调用数；平均耗时为该会话均值；切换会话后统计随之变化。",
+      "actual": "生产链路显示“隶属度命中率 50.0%（1/2）、平均检索耗时 207 ms”；切换会话后统计随会话变化。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-9", "shot_tc6_hit.png"],
+      "note": "单用户顺序会话验证通过；并发多会话隔离未覆盖（见 NFR-7 遗留风险）"
+    },
+    {
+      "id": "TC-9",
+      "name": "多会话新建、换图自动新建与同图追问",
+      "covers": ["FR-6"],
+      "priority": "高",
+      "preconditions": "系统已启动；准备两张不同图片。",
+      "steps": ["点击“➕ 新建会话”", "上传一张新图并提问", "对同一张图连续追问", "换另一张图并提问"],
+      "expected": "新建会话回到空态；新图自动新建会话；同图追问轮数递增且不新建会话。",
+      "actual": "新建会话回到空态；换图后会话项数 1→2；同图追问至第 2 轮且未新建会话。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-10a", "acceptance_result.json#TC-10b", "acceptance_result.json#TC-14"],
+      "note": ""
+    },
+    {
+      "id": "TC-10",
+      "name": "切片卡片渲染",
+      "covers": ["FR-7"],
+      "priority": "高",
+      "preconditions": "系统已启动；问题可召回多条切片。",
+      "steps": ["提交一个可召回多条长切片的问题", "查看召回切片区", "展开一条超过 200 字的切片"],
+      "expected": "切片卡片显示得分徽标与 slice_id；超长内容可展开；行尾显示命中/降级与耗时。",
+      "actual": "显示“召回切片（10 条）”；卡片带 μ 或 sim 徽标（1.000/0.678/0.207…）与 slice_id；超长内容可展开。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-11", "shot_probe_expander.png"],
+      "note": ""
+    },
+    {
+      "id": "TC-11",
+      "name": "图片上传、预览与清除",
+      "covers": ["FR-8"],
+      "priority": "高",
+      "preconditions": "系统已启动；准备一张 TIF 影像。",
+      "steps": ["上传 TIF 影像", "观察底部待发送区", "点击“✕ 清除”"],
+      "expected": "显示缩略图与文件名；清除后待发送图片消失。",
+      "actual": "上传后出现待发送预览（含文件名与缩略图）；点“✕ 清除”后预览消失（清除生效=True）。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-12a", "shot_tc11_clear.png"],
+      "note": "“清除”仅清除待发送图片，不清除当前会话已绑定的图片；该行为在详细设计中说明"
+    },
+    {
+      "id": "TC-12",
+      "name": "流式问答与执行状态",
+      "covers": ["FR-9"],
+      "priority": "高",
+      "preconditions": "系统已启动；模型端点可用。",
+      "steps": ["提交问题", "观察回答输出过程", "观察状态提示"],
+      "expected": "回答逐块流式出现；状态由“思考中”变为“完成”。",
+      "actual": "第 1 轮回答逐块产出、召回切片区同步渲染；st.status 由“思考中”变为“完成”。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-13", "app.log"],
+      "note": "InternVL 两步式仅最终视觉回答流式；RAG 收集阶段使用 invoke，不逐块输出"
+    },
+    {
+      "id": "TC-13",
+      "name": "多轮上下文传递",
+      "covers": ["FR-10"],
+      "priority": "高",
+      "preconditions": "系统已启动；同一会话内已有一轮问答。",
+      "steps": ["在同一会话内先提问 A", "再提问 B（B 依赖 A 的上下文）", "观察第二轮回答"],
+      "expected": "第二轮回答能够利用第一轮上下文。",
+      "actual": "第 2 轮正常产出并利用会话历史；轮数递增。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-14", "shot_tc6_hit.png"],
+      "note": "历史仅传文本，图片只在最新轮传入"
+    },
+    {
+      "id": "TC-14",
+      "name": "损坏图片的容错",
+      "covers": ["FR-11"],
+      "priority": "高",
+      "preconditions": "系统已启动；准备一个扩展名合法但内容损坏的图片文件。",
+      "steps": ["上传损坏图片", "提交问题", "观察页面与状态"],
+      "expected": "提示渲染失败但不阻断问答；页面不崩溃。",
+      "actual": "预览失败提示出现；模型端返回 400 InvalidParameter，主区明确显示错误，页面无崩溃。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-15", "shot_tc15_corrupt.png"],
+      "note": "模型端 400 属预期内的上游拒绝，系统已将其转化为可读错误提示"
+    },
+    {
+      "id": "TC-15",
+      "name": "模型端点不可达的降级",
+      "covers": ["FR-11", "NFR-7"],
+      "priority": "高",
+      "preconditions": "系统已启动；构造模型端点不可达。",
+      "steps": ["使视觉模型端点不可达", "提交问题", "观察检索、回答与页面状态", "恢复端点后再次提问"],
+      "expected": "状态标“出错”并显示错误；待发送图片被清空、运行期参数恢复；下一轮可正常提问。",
+      "actual": "检索照常命中（μ_max=0.4973）并召回 10 张卡片；回答位置显示“视觉模型出错：Request timed out.”；无崩溃（耗时 66 s）。",
+      "status": "通过",
+      "evidence": ["acceptance_result.json#TC-16", "shot_tc16_endpoint_down.png", "tc16_fragment.txt"],
+      "note": "超时约 66 秒，用户可感知等待；改进建议见测试报告"
+    },
+    {
+      "id": "TC-16",
+      "name": "检索性能、命中率与库规模",
+      "covers": ["NFR-1", "NFR-2", "NFR-4"],
+      "priority": "高",
+      "preconditions": "val 验证集 5,000 条；生产同款检索入口。",
+      "steps": ["对验证集全量执行隶属度检索", "统计平均耗时、命中率与在线库切片数"],
+      "expected": "平均耗时 ≤ 0.05 秒/次；命中率 ≥ 70%；库规模 ≥ 3 万切片。",
+      "actual": "0.041 秒/次；88.8%（4,442/5,000）；31,100 个 SAR 切片。",
+      "status": "通过（引用第六章实测）",
+      "evidence": ["docs/reports/2026-10-16-论文全面复查-照做版-第二轮.md:169-183"],
+      "note": "未在本次浏览器验收中重跑；数值来自 2026-10-16 第二轮重测"
+    },
+    {
+      "id": "TC-17",
+      "name": "检索质量代价",
+      "covers": ["NFR-3"],
+      "priority": "高",
+      "preconditions": "15 个模型的 G1 与 G1 降级两种检索路径结果。",
+      "steps": ["对 15 个模型逐模型对比两种检索路径的正确率", "计算平均正确率差值"],
+      "expected": "平均正确率代价 ≤ 3 个百分点。",
+      "actual": "平均正确率代价 1.66 个百分点（0.6073 vs 0.6238）。",
+      "status": "通过（引用第六章实测）",
+      "evidence": ["docs/reports/2026-09-30-论文修改-照做版.md:690-713"],
+      "note": "15 模型矩阵口径，与在线 7 模型 UI 口径不同"
+    }
+  ],
+  "known_issues": [
+    {
+      "id": "KI-01",
+      "title": "“Doubao 1.5 Lite” UI 标签与实际模型不一致",
+      "severity": "中",
+      "description": "侧边栏标签为“文本: Doubao 1.5 Lite”，但 agent_registry 将其映射到 step1_agent_model，默认模型为 qwen3.8-27b；仅当 STEP1_AGENT_MODEL=doubao 时才回退到 ARK Doubao。",
+      "impact": "用户按标签理解会误判实际推理模型；验收文档中的“7 个模型”口径需按实际映射说明。",
+      "recommendation": "统一 UI 标签与注册表映射，或在界面显示实际模型名。"
+    },
+    {
+      "id": "KI-02",
+      "title": "配置超时值与工厂实现漂移",
+      "severity": "低",
+      "description": "model.yml 中的 doubao_seed_timeout、doubao_1_5_lite_timeout、internvl_timeout 未被对应工厂使用；实际超时由工厂硬编码或其它配置决定。",
+      "impact": "运维按配置文件调参可能不生效。",
+      "recommendation": "以工厂代码为准，清理或接通配置项，并在文档中标注实际生效值。"
+    },
+    {
+      "id": "KI-03",
+      "title": "知识库 collection 未显式设置距离度量",
+      "severity": "中",
+      "description": "agent 与 agent_jl1 两个知识库 collection 创建时未传 collection_metadata，sqlite 中无 hnsw:space 记录；切片库、类别中心、日志库均显式设置为 cosine。",
+      "impact": "知识库检索可能按 Chroma 默认距离（通常为 L2）运行，与其它集合的 cosine 口径不一致。",
+      "recommendation": "确认知识库预期距离度量；如需 cosine，重建 collection 时显式设置 hnsw:space=cosine，并做一致性回归。"
+    },
+    {
+      "id": "KI-04",
+      "title": "会话统计存在类级全局状态",
+      "severity": "中",
+      "description": "MembershipHybridService._current_session_id 与 ToolLatencyTracker._current_session_id 为类级全局变量，并非 per-session 上下文。",
+      "impact": "单用户顺序会话不受影响；并发多会话时存在统计串号风险。",
+      "recommendation": "改用 Streamlit session_state 或显式 session_id 参数传递；补充并发多会话测试。"
+    },
+    {
+      "id": "KI-05",
+      "title": "会话不持久化，重启即丢失",
+      "severity": "低",
+      "description": "sessions 仅保存在 Streamlit Session State 进程内，无落盘、无恢复；无删除/重命名。",
+      "impact": "刷新或重启后历史对话丢失；不满足长期会话管理需求。",
+      "recommendation": "如需生产化，增加会话持久化与生命周期管理；当前验收范围不含该需求。"
+    },
+    {
+      "id": "KI-06",
+      "title": "“清除”仅清除待发送图片",
+      "severity": "低",
+      "description": "底部“✕ 清除”只清 staged_image；当前会话已绑定的 session.image 仍会在后续提问中继续使用。",
+      "impact": "用户可能误以为已清除会话图片。",
+      "recommendation": "在界面文案中明确“清除待发送图片”；或提供“解除会话图片绑定”操作。"
+    },
+    {
+      "id": "KI-07",
+      "title": "CSV 历史导出与在线 Chroma 规模不一致",
+      "severity": "中",
+      "description": "sar_slices.csv 174,435 行、knowledge_chunks.csv 13,271 行、rag_feedback_logs.csv 671,060 行，均与 Chroma 当前条数（50,160 / 10,683 / 13,432）不一致。",
+      "impact": "若误用 CSV 行数作为在线库规模，会与论文口径冲突。",
+      "recommendation": "在线库规模一律以 Chroma 查询为准；CSV 标注为历史/离线导出，不参与在线验收指标。"
+    },
+    {
+      "id": "KI-08",
+      "title": "陈旧注释与实现不符",
+      "severity": "低",
+      "description": "config/chroma.yml 第 7-10 行与 membership_service.py 第 397 行 docstring 仍写“固定取全量库 top-1 日志快照”，实际实现为类别中心 + Softmax + 归属类内 top slice_k。",
+      "impact": "代码阅读者可能误解算法；不影响运行结果。",
+      "recommendation": "更新注释与 docstring，与实现和论文口径一致。"
+    },
+    {
+      "id": "KI-09",
+      "title": "配置文件存在明文密钥",
+      "severity": "高",
+      "description": "config/model.yml 内含明文 API key，且该文件被 git 跟踪；.env 已被 .gitignore 排除。",
+      "impact": "存在密钥泄露风险。",
+      "recommendation": "立即轮换已暴露密钥；将密钥迁移到环境变量或密钥管理服务；从 git 历史中清除。"
+    },
+    {
+      "id": "KI-10",
+      "title": "NFR-6 整链首 token 未仪器化",
+      "severity": "中",
+      "description": "本轮仅测量模型端点首 token（p50 0.415 s / p95 0.663 s）；UI→检索→模型整链首 token 未做仪器化测量。",
+      "impact": "NFR-6 的结论是代理指标，不是整链端到端结论。",
+      "recommendation": "在 mainapp 中埋点记录“提交时刻→首个回答 chunk 时刻”，补充整链测量。"
+    },
+    {
+      "id": "KI-11",
+      "title": "TC-2 失败分支无法稳定构造",
+      "severity": "中",
+      "description": "build_agent 不探测端点，端点不可达要到调用时才暴露，因此“切换失败保持原模型”分支未能稳定复现。",
+      "impact": "FR-1 的异常分支只得到部分验证。",
+      "recommendation": "增加端点预检或可注入的失败开关，补测 TC-2。"
+    },
+    {
+      "id": "KI-12",
+      "title": "RAG_Q_ONLY 默认行为在两条 Agent 链路上不一致",
+      "severity": "低",
+      "description": "mainagent.py 默认用 wrap_tools_with_switches 包装 rag_rscsv* 工具，默认执行 strip_answers；mainagent_internVL.py 仅在显式设置 RAG_Q_ONLY=1 时才在装配层执行开关。",
+      "impact": "同一问题在不同模型链路下的检索输入可能不同。",
+      "recommendation": "统一开关默认值与作用层，或在文档中明确两条链路的差异。"
+    }
+  ]
+}

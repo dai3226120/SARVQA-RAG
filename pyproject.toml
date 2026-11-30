@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sarvqa_rag-trae"
+version = "0.1.0"
+description = "SAR-VQA-RAG local package for editable installation"
+requires-python = ">=3.10"
+dependencies = []
+
+# ============================================================================
+# 为什么不用 [tool.setuptools.packages.find]
+# ----------------------------------------------------------------------------
+# 本项目的包分布在**两个根**上：
+#   - rag*                      在 agent/ 下
+#   - config / model / tests / utils   在仓库根下
+# packages.find 只有一个 where 根，覆盖不了两者：
+#   - where 留在 agent/（旧配置的做法）→ 只有 rag* 能匹配，model*/utils*/agent*
+#     被 setuptools **静默忽略**，而生成的 editable finder 会把它们错误地映射到
+#     agent/model、agent/utils（这两个目录根本不存在）→ install 形同虚设。
+#   - where 改成仓库根 → 因 PEP420 会把 agent/data、agent/logs、agent/chroma_db
+#     这些**数据目录**当成命名空间包收进来，同时 utils 又被 FlatLayoutPackageFinder
+#     的 DEFAULT_EXCLUDE 丢掉。
+# 因此这里改为**显式列举** packages + package-dir，映射关系一目了然、可核对。
+#
+# 注意 rag 下若新增子包，需要同步补进 packages 列表。
+# 另：agent/mainapp.py、agent/mainagent*.py 等“入口脚本”不参与打包
+# （它们靠 agent/ 在 sys.path 上被直接执行），benchmark/ 同理。
+# ============================================================================
+[tool.setuptools]
+packages = [
+    # ---- agent/ 下 ----
+    "rag",
+    "rag.base",
+    "rag.builders",
+    "rag.core",
+    "rag.eval",
+    "rag.membership",
+    "rag.services",
+    "rag.stores",
+    # ---- 仓库根下 ----
+    "config",
+    "model",
+    "tests",
+    "utils",
+]
+# 子包按父包目录自动解析（如 rag.base → agent/rag/base），无需逐个列出
+# 注意：TOML 的内联表内不允许写注释，故说明放在表外
+package-dir = { "rag" = "agent/rag", "config" = "config", "model" = "model", "tests" = "tests", "utils" = "utils" }

@@ -1,0 +1,52 @@
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ===== 环境与密钥 =====
+.env
+# 2026-11-30：model.yml 历史提交含 deepseek/ARK 明文 key，用户定案彻底排除出远程；
+# 各机器保留本地版本（key 实际由 .env 环境变量提供，yml 明文字段已置空）
+config/model.yml
+
+# ===== 运行产物（不入库）=====
+logs/
+benchmark/result/
+benchmark/benchmark/
+agent/chroma_db/
+agent/md5*.text*
+agent/data/*.csv
+agent/data/*_backup_*
+agent/dataset_split/
+agent/knowledge_chunks.csv
+knowledge_chunks.csv
+dataset_split/
+dataset_analysis/dataset_analysis_result/
+dataset_analysis/origin_dataset/
+dataset_analysis/*.csv
+unused/chroma.sqlite3
+unused/117ca640-594f-41ae-a4f6-a07b589de15f/data_level0.bin
+unused/117ca640-594f-41ae-a4f6-a07b589de15f/header.bin
+unused/117ca640-594f-41ae-a4f6-a07b589de15f/length.bin
+unused/117ca640-594f-41ae-a4f6-a07b589de15f/link_lists.bin
+.workbuddy/memory/2026-08-09.md
+pdf_text.txt
+.workbuddy/
+
+# ===== 归档目录（临时/测试/备份文件）=====
+archive/
+
+# ===== 论文阅读资料（精读分析 md + 原文 PDF）整体不入库 =====
+docs/paper-analysis/
+
+# ===== 换嵌入模型时的旧索引备份（2GB+，勿入库）=====
+agent/chroma_db.bak*/
+
+# ===== 大型隔离区 / 过程备份目录（2026-11-30 清理入库范围）=====
+benchmark/_quarantine/
+agent/data/backup/
+agent/data/sar_slices.csv.pre-*
+prompts/_backup-*/
+docs/reports/*.pre-*
+docs/reports/*.bak-*

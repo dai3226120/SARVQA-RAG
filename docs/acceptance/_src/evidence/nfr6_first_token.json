@@ -1,0 +1,31 @@
+{
+  "metric": "NFR-6 首 token 输出延迟",
+  "object": "Doubao Seed 2.0 Mini OpenAI 兼容流式端点（mainapp 默认模型的同一接入方式）",
+  "endpoint": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+  "model": "doubao-seed-2-0-mini-260428",
+  "date": "2026-10-17",
+  "method": "串行发起 10 次独立流式请求，记录从请求发出到首个 SSE data chunk 到达的时间；提示词为单轮短问题，max_tokens=1，temperature=0.7，每次间隔 1 秒",
+  "unit": "秒",
+  "runs": [
+    {"run": 1, "first_token": 0.539, "total": 1.138},
+    {"run": 2, "first_token": 0.400, "total": 0.742},
+    {"run": 3, "first_token": 0.598, "total": 1.036},
+    {"run": 4, "first_token": 0.334, "total": 0.662},
+    {"run": 5, "first_token": 0.663, "total": 1.205},
+    {"run": 6, "first_token": 0.379, "total": 0.874},
+    {"run": 7, "first_token": 0.366, "total": 0.684},
+    {"run": 8, "first_token": 0.295, "total": 0.647},
+    {"run": 9, "first_token": 0.500, "total": 0.875},
+    {"run": 10, "first_token": 0.430, "total": 0.746}
+  ],
+  "statistics": {
+    "n": 10,
+    "min": 0.295,
+    "p50": 0.415,
+    "p95": 0.663,
+    "max": 0.663,
+    "mean": 0.450
+  },
+  "conclusion": "模型端点首 token p95=0.663 秒，满足 ≤2 秒的设计指标；整链（UI→检索→模型）首 token 未在本轮仪器化测量，结论按代理指标表述。",
+  "limitation": "测量对象为模型端点，不含 Streamlit 渲染与检索阶段；检索阶段实测均值 0.041 秒/次（NFR-1），整链预算尚有余量。"
+}

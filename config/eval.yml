@@ -1,0 +1,273 @@
+# ====================== 评测通用变量配置 ======================
+
+# ---- 数据处理参数 ----
+data:
+  required_columns:
+    - id
+    - image
+    - question
+    - answer
+  csv_read_encoding: "utf_8_sig"
+  csv_write_encoding: "utf_8_sig"
+
+# ---- 文件路径 ----
+paths:
+  dataset_split_dir: "./dataset_split"
+  result_dir: "./benchmark/result"
+  benchmark_result_dir: "./benchmark/result/benchmark_result"
+  image_base_path: "C:\\dataset/SAR-TEXT"
+
+# ---- 分析参数 ----
+analysis:
+  confidence_threshold: 0.85
+  target_metrics:
+    - cosine
+    - ROUGEL
+    - BLEU1
+    - BLEU2
+    - BLEU3
+    - BLEU4
+    - METEOR
+
+# ---- 模型类型枚举 ----
+model_types:
+  doubao: "doubao"
+  internvl: "internvl"
+  agent_doubao: "agent-doubao"
+  agent_internvl: "agent-internvl"
+  qwen37_plus: "qwen37-plus"
+  # vLLM/OpenAI 兼容部署模型；tinygptv/geochat/skyeyegpt 已发布（公网端点同 InternVL）
+  tinygptv: "tinygptv"
+  agent_tinygptv: "agent-tinygptv"
+  sargpt: "sargpt"                     # SAR-GPT（TinyGPT-V 同架构，vLLM，同端点）
+  geochat: "geochat"                   # GeoChat-7B（LLaVA-1.5，同服务端）
+  skyeyegpt: "skyeyegpt"               # SkyEyeGPT（MiniGPT-v2 架构，OpenAI 兼容服务端，同端点）
+  minigptv2: "minigptv2"               # MiniGPT-v2 官方 stage3（SkyEyeGPT 的基座对照，同服务端换权重；端点 8918）
+  imagerag: "imagerag"                 # ImageRAG（InternVL2.5-8B+LoRA，vLLM，同端点）
+  minigpt4: "minigpt4"                 # MiniGPT-4 v2 stage3（与 SkyEyeGPT 同一服务端，换权重）
+  # ---- 2026-09-19 视觉模型 agent 变体矩阵（G0 + agent 共用同一 model_type 目录）----
+  internvl2_5-8b: "internvl2_5-8b"     # InternVL2.5-8B（G0 + agent 变体；端点 8904）
+  internvl3-8b: "internvl3-8b"         # InternVL3-8B（G0 + agent 变体；端点 8905）
+  llm_text: "llm-text"                 # 纯文本对照臂 llm-direct / llm-rag（doubao-1.5-lite 不看图）
+  # ---- 2026-09-22 复现 2026 年论文模型（docs/paper-analysis 调研后可部署的 2 个）----
+  rshyre: "rs-hyre-r1"                 # RS-HyRe-R1（arXiv 2604.17504，Qwen2.5-VL-3B，vLLM 原生；端点 8912）
+  uhrbat: "uhr-bat"                    # UHR-BAT（ICML 2026，LongVA-7B + 自定义架构；端点 8913）
+  geovista: "geovista"
+  qwen25vl-3b: "qwen25vl-3b"          # Qwen2.5-VL-3B-Instruct（RS-HyRe-R1 的基座）；端点 8915
+  qwen25vl-7b: "qwen25vl-7b"          # Qwen2.5-VL-7B-Instruct（GeoVista-7B 的基座）；端点 8916
+  longva-7b: "longva-7b"              # LongVA-7B（UHR-BAT 的基座）；端点 8917                    # GeoVista-7B-Instruct（arXiv 2605.14475，Qwen2.5-VL-7B；gated 需接受条款）；端点 8914
+  # ---- 2026-09-23 用户要求加入：通用大模型对照（与 Doubao 同列）----
+  qwen38-27b: "qwen38-27b"            # Qwen3.8-27B（他人部署于 8890；多模态、256K 上下文、w8a8）
+  # ---- 2026-10-03 用户要求加入：DeepSeek 公网 API 大模型对照 ----
+  deepseek-flash: "deepseek-flash"   # deepseek-flash（api.deepseek.com；多模态实测支持单图，推理模型，1M 上下文）
+
+# ---- 模型标签映射 ----
+file_tags:
+  doubao: "doubao-seed-2-0-mini-260428"
+  internvl: "internvl3_5-8b"
+  agent-doubao: "agent-text-doubao-seed-2-0-mini"
+  agent-internvl: "agent-text-internVL3_5-8b"
+  qwen37-plus: "qwen37-plus"
+  # vLLM 模型文件标签（决定结果文件名与目录名）；占位模型发布时改名为正式模型名
+  "tinygptv": "tinygptv"
+  "agent-tinygptv": "agent-text-tinygptv"
+  "sargpt": "sargpt"
+  "geochat": "geochat"
+  "skyeyegpt": "skyeyegpt"
+  "minigptv2": "minigptv2"
+  "imagerag": "imagerag"
+  "minigpt4": "minigpt4"
+  # ==================== 2026-09-19 视觉模型 agent 变体矩阵 ====================
+  # ⚠️ 与上方"model_type → file_tag"的旧约定不同：本段以 **MODEL_KEY → file_tag** 逐条登记
+  #    （新增变体多、且同一 model_type 下要区分 6 个变体；file_tag 与 MODEL_KEY 同名，
+  #      结果文件名自解释：<MODEL_KEY>_val_predicted_question_latest.csv）。
+  # 模型段：internvl2_5-8b / internvl3-8b / internVL(=3.5) / imagerag / geochat / skyeyegpt / tinygptv / sargpt
+  # 变体段：无后缀=base(知识库+隶属度) / _knowledge / _rscsv / _wof(-Format) / _wok(-Prior) / _backend(后端化RAG)
+  # ---- internvl2_5-8b（G0 见上方 model_types）----
+  "agent-text-internvl2_5-8b": "agent-text-internvl2_5-8b"
+  "agent-text-internvl2_5-8b_knowledge": "agent-text-internvl2_5-8b_knowledge"
+  "agent-text-internvl2_5-8b_rscsv": "agent-text-internvl2_5-8b_rscsv"
+  "agent-text-internvl2_5-8b_wof": "agent-text-internvl2_5-8b_wof"
+  "agent-text-internvl2_5-8b_wok": "agent-text-internvl2_5-8b_wok"
+  "agent-text-internvl2_5-8b_backend": "agent-text-internvl2_5-8b_backend"
+  # ---- internvl3-8b ----
+  "agent-text-internvl3-8b": "agent-text-internvl3-8b"
+  "agent-text-internvl3-8b_knowledge": "agent-text-internvl3-8b_knowledge"
+  "agent-text-internvl3-8b_rscsv": "agent-text-internvl3-8b_rscsv"
+  "agent-text-internvl3-8b_wof": "agent-text-internvl3-8b_wof"
+  "agent-text-internvl3-8b_wok": "agent-text-internvl3-8b_wok"
+  "agent-text-internvl3-8b_backend": "agent-text-internvl3-8b_backend"
+  # ---- internVL（= InternVL3.5-8B；base/_knowledge/_rscsv/_wof/_wok 五个历史 key 的
+  #      file_tag 在 main_eval._MODEL_REGISTRY 中就地硬编码，行为不变，这里只登记新增的 _backend）----
+  "agent-text-internVL_backend": "agent-text-internVL_backend"
+  # ---- imagerag ----
+  "agent-text-imagerag": "agent-text-imagerag"
+  "agent-text-imagerag_knowledge": "agent-text-imagerag_knowledge"
+  "agent-text-imagerag_rscsv": "agent-text-imagerag_rscsv"
+  "agent-text-imagerag_wof": "agent-text-imagerag_wof"
+  "agent-text-imagerag_wok": "agent-text-imagerag_wok"
+  "agent-text-imagerag_backend": "agent-text-imagerag_backend"
+  # ---- geochat ----
+  "agent-text-geochat": "agent-text-geochat"
+  "agent-text-geochat_knowledge": "agent-text-geochat_knowledge"
+  "agent-text-geochat_rscsv": "agent-text-geochat_rscsv"
+  "agent-text-geochat_wof": "agent-text-geochat_wof"
+  "agent-text-geochat_wok": "agent-text-geochat_wok"
+  "agent-text-geochat_backend": "agent-text-geochat_backend"
+  # ---- skyeyegpt ----
+  "agent-text-skyeyegpt": "agent-text-skyeyegpt"
+  "agent-text-skyeyegpt_knowledge": "agent-text-skyeyegpt_knowledge"
+  "agent-text-skyeyegpt_rscsv": "agent-text-skyeyegpt_rscsv"
+  "agent-text-skyeyegpt_wof": "agent-text-skyeyegpt_wof"
+  "agent-text-skyeyegpt_wok": "agent-text-skyeyegpt_wok"
+  "agent-text-skyeyegpt_backend": "agent-text-skyeyegpt_backend"
+  # ---- tinygptv（base 与 _rscsv 是历史 key，file_tag 就地硬编码，行为不变）----
+  "agent-text-tinygptv_knowledge": "agent-text-tinygptv_knowledge"
+  "agent-text-tinygptv_wof": "agent-text-tinygptv_wof"
+  "agent-text-tinygptv_wok": "agent-text-tinygptv_wok"
+  "agent-text-tinygptv_backend": "agent-text-tinygptv_backend"
+  # ---- sargpt ----
+  "agent-text-sargpt": "agent-text-sargpt"
+  "agent-text-sargpt_knowledge": "agent-text-sargpt_knowledge"
+  "agent-text-sargpt_rscsv": "agent-text-sargpt_rscsv"
+  "agent-text-sargpt_wof": "agent-text-sargpt_wof"
+  "agent-text-sargpt_wok": "agent-text-sargpt_wok"
+  "agent-text-sargpt_backend": "agent-text-sargpt_backend"
+  # ---- G0（非 agent）新增两个 InternVL 版本 ----
+  "internvl2_5-8b": "internvl2_5-8b"
+  "internvl3-8b": "internvl3-8b"
+  # ---- 纯文本对照臂（doubao-1.5-lite 不看图：不检索 / 检索）----
+  "llm-direct": "llm-direct"
+  "llm-rag": "llm-rag"
+
+  # ==================== 2026-09-21 _post 的三要素消融 ====================
+  # 用户要求：给 Item2（InternVL 三代）与 Item3（四个专用小模型）的 _post
+  # 也做三要素消融。file_tag 与 MODEL_KEY 同名，结果文件名自解释。
+  #   _post_knowledge = -Examples（加工只检索知识库）
+  #   _post_wof       = -Format（加工提示词去格式约束 + 视觉轮不带 system）
+  #   _post_wok       = -Prior（加工只检索隶属度切片）
+  # ---- internvl2_5-8b ----
+  "agent-text-internvl2_5-8b_post_knowledge": "agent-text-internvl2_5-8b_post_knowledge"
+  "agent-text-internvl2_5-8b_post_wof": "agent-text-internvl2_5-8b_post_wof"
+  "agent-text-internvl2_5-8b_post_wok": "agent-text-internvl2_5-8b_post_wok"
+  # ---- internvl3-8b ----
+  "agent-text-internvl3-8b_post_knowledge": "agent-text-internvl3-8b_post_knowledge"
+  "agent-text-internvl3-8b_post_wof": "agent-text-internvl3-8b_post_wof"
+  "agent-text-internvl3-8b_post_wok": "agent-text-internvl3-8b_post_wok"
+  # ---- internVL ----
+  "agent-text-internVL_post_knowledge": "agent-text-internVL_post_knowledge"
+  "agent-text-internVL_post_wof": "agent-text-internVL_post_wof"
+  "agent-text-internVL_post_wok": "agent-text-internVL_post_wok"
+  # ---- geochat ----
+  "agent-text-geochat_post_knowledge": "agent-text-geochat_post_knowledge"
+  "agent-text-geochat_post_wof": "agent-text-geochat_post_wof"
+  "agent-text-geochat_post_wok": "agent-text-geochat_post_wok"
+  # ---- skyeyegpt ----
+  "agent-text-skyeyegpt_post_knowledge": "agent-text-skyeyegpt_post_knowledge"
+  "agent-text-skyeyegpt_post_wof": "agent-text-skyeyegpt_post_wof"
+  "agent-text-skyeyegpt_post_wok": "agent-text-skyeyegpt_post_wok"
+  # ---- tinygptv ----
+  "agent-text-tinygptv_post_knowledge": "agent-text-tinygptv_post_knowledge"
+  "agent-text-tinygptv_post_wof": "agent-text-tinygptv_post_wof"
+  "agent-text-tinygptv_post_wok": "agent-text-tinygptv_post_wok"
+  # ---- sargpt ----
+  "agent-text-sargpt_post_knowledge": "agent-text-sargpt_post_knowledge"
+  "agent-text-sargpt_post_wof": "agent-text-sargpt_post_wof"
+  "agent-text-sargpt_post_wok": "agent-text-sargpt_post_wok"
+
+  # ==================== 2026-09-22 2026 年论文模型（复现用） ====================
+  # G0 用 <model> 作 file_tag；agent 变体用 agent-text-<model><后缀>。
+  # 变体全集与 VLM_VARIANT_SUFFIXES 一致，便于一次跑完 G0/G1/三消融/_post 族。
+  # ---- rs-hyre-r1 ----
+  "rs-hyre-r1": "rs-hyre-r1"
+  "agent-text-rs-hyre-r1_knowledge": "agent-text-rs-hyre-r1_knowledge"
+  "agent-text-rs-hyre-r1_rscsv": "agent-text-rs-hyre-r1_rscsv"
+  "agent-text-rs-hyre-r1_wof": "agent-text-rs-hyre-r1_wof"
+  "agent-text-rs-hyre-r1_wok": "agent-text-rs-hyre-r1_wok"
+  "agent-text-rs-hyre-r1_backend": "agent-text-rs-hyre-r1_backend"
+  "agent-text-rs-hyre-r1_post": "agent-text-rs-hyre-r1_post"
+  "agent-text-rs-hyre-r1_post_knowledge": "agent-text-rs-hyre-r1_post_knowledge"
+  "agent-text-rs-hyre-r1_post_wof": "agent-text-rs-hyre-r1_post_wof"
+  "agent-text-rs-hyre-r1_post_wok": "agent-text-rs-hyre-r1_post_wok"
+  # ---- uhr-bat ----
+  "uhr-bat": "uhr-bat"
+  "agent-text-uhr-bat_knowledge": "agent-text-uhr-bat_knowledge"
+  "agent-text-uhr-bat_rscsv": "agent-text-uhr-bat_rscsv"
+  "agent-text-uhr-bat_wof": "agent-text-uhr-bat_wof"
+  "agent-text-uhr-bat_wok": "agent-text-uhr-bat_wok"
+  "agent-text-uhr-bat_backend": "agent-text-uhr-bat_backend"
+  "agent-text-uhr-bat_post": "agent-text-uhr-bat_post"
+  "agent-text-uhr-bat_post_knowledge": "agent-text-uhr-bat_post_knowledge"
+  "agent-text-uhr-bat_post_wof": "agent-text-uhr-bat_post_wof"
+  "agent-text-uhr-bat_post_wok": "agent-text-uhr-bat_post_wok"
+  # ---- geovista ----
+  "geovista": "geovista"
+  "agent-text-geovista_knowledge": "agent-text-geovista_knowledge"
+  "agent-text-geovista_rscsv": "agent-text-geovista_rscsv"
+  "agent-text-geovista_wof": "agent-text-geovista_wof"
+  "agent-text-geovista_wok": "agent-text-geovista_wok"
+  "agent-text-geovista_backend": "agent-text-geovista_backend"
+  "agent-text-geovista_post": "agent-text-geovista_post"
+  "agent-text-geovista_post_knowledge": "agent-text-geovista_post_knowledge"
+  "agent-text-geovista_post_wof": "agent-text-geovista_post_wof"
+  "agent-text-geovista_post_wok": "agent-text-geovista_post_wok"
+
+  # ==================== 2026-09-22 基座对照模型 ====================
+  # 用户要求：把 2026 论文模型的**基座**也加入测试，便于对比'论文训练是否真的有用'。
+  # ---- qwen25vl-3b ----
+  "qwen25vl-3b": "qwen25vl-3b"
+  "agent-text-qwen25vl-3b_knowledge": "agent-text-qwen25vl-3b_knowledge"
+  "agent-text-qwen25vl-3b_rscsv": "agent-text-qwen25vl-3b_rscsv"
+  "agent-text-qwen25vl-3b_wof": "agent-text-qwen25vl-3b_wof"
+  "agent-text-qwen25vl-3b_wok": "agent-text-qwen25vl-3b_wok"
+  "agent-text-qwen25vl-3b_backend": "agent-text-qwen25vl-3b_backend"
+  "agent-text-qwen25vl-3b_post": "agent-text-qwen25vl-3b_post"
+  "agent-text-qwen25vl-3b_post_knowledge": "agent-text-qwen25vl-3b_post_knowledge"
+  "agent-text-qwen25vl-3b_post_wof": "agent-text-qwen25vl-3b_post_wof"
+  "agent-text-qwen25vl-3b_post_wok": "agent-text-qwen25vl-3b_post_wok"
+  # ---- qwen25vl-7b ----
+  "qwen25vl-7b": "qwen25vl-7b"
+  "agent-text-qwen25vl-7b_knowledge": "agent-text-qwen25vl-7b_knowledge"
+  "agent-text-qwen25vl-7b_rscsv": "agent-text-qwen25vl-7b_rscsv"
+  "agent-text-qwen25vl-7b_wof": "agent-text-qwen25vl-7b_wof"
+  "agent-text-qwen25vl-7b_wok": "agent-text-qwen25vl-7b_wok"
+  "agent-text-qwen25vl-7b_backend": "agent-text-qwen25vl-7b_backend"
+  "agent-text-qwen25vl-7b_post": "agent-text-qwen25vl-7b_post"
+  "agent-text-qwen25vl-7b_post_knowledge": "agent-text-qwen25vl-7b_post_knowledge"
+  "agent-text-qwen25vl-7b_post_wof": "agent-text-qwen25vl-7b_post_wof"
+  "agent-text-qwen25vl-7b_post_wok": "agent-text-qwen25vl-7b_post_wok"
+  # ---- longva-7b ----
+  "longva-7b": "longva-7b"
+  "agent-text-longva-7b_knowledge": "agent-text-longva-7b_knowledge"
+  "agent-text-longva-7b_rscsv": "agent-text-longva-7b_rscsv"
+  "agent-text-longva-7b_wof": "agent-text-longva-7b_wof"
+  "agent-text-longva-7b_wok": "agent-text-longva-7b_wok"
+  "agent-text-longva-7b_backend": "agent-text-longva-7b_backend"
+  "agent-text-longva-7b_post": "agent-text-longva-7b_post"
+  "agent-text-longva-7b_post_knowledge": "agent-text-longva-7b_post_knowledge"
+  "agent-text-longva-7b_post_wof": "agent-text-longva-7b_post_wof"
+  "agent-text-longva-7b_post_wok": "agent-text-longva-7b_post_wok"
+  # ---- qwen38-27b（2026-09-23 新增，通用大模型对照）----
+  "qwen38-27b": "qwen38-27b"
+  "agent-text-qwen38-27b": "agent-text-qwen38-27b"
+  "agent-text-qwen38-27b_knowledge": "agent-text-qwen38-27b_knowledge"
+  "agent-text-qwen38-27b_rscsv": "agent-text-qwen38-27b_rscsv"
+  "agent-text-qwen38-27b_wof": "agent-text-qwen38-27b_wof"
+  "agent-text-qwen38-27b_wok": "agent-text-qwen38-27b_wok"
+  "agent-text-qwen38-27b_backend": "agent-text-qwen38-27b_backend"
+  "agent-text-qwen38-27b_post": "agent-text-qwen38-27b_post"
+  "agent-text-qwen38-27b_post_knowledge": "agent-text-qwen38-27b_post_knowledge"
+  "agent-text-qwen38-27b_post_wof": "agent-text-qwen38-27b_post_wof"
+  "agent-text-qwen38-27b_post_wok": "agent-text-qwen38-27b_post_wok"
+  # ---- deepseek-flash（2026-10-03 新增，SC 侧整行；G0 见上方 model_types）----
+  "agent-text-deepseek-flash": "agent-text-deepseek-flash"
+  "agent-text-deepseek-flash_knowledge": "agent-text-deepseek-flash_knowledge"
+  "agent-text-deepseek-flash_rscsv": "agent-text-deepseek-flash_rscsv"
+  "agent-text-deepseek-flash_wof": "agent-text-deepseek-flash_wof"
+  "agent-text-deepseek-flash_wok": "agent-text-deepseek-flash_wok"
+  "agent-text-deepseek-flash_backend": "agent-text-deepseek-flash_backend"
+  "agent-text-deepseek-flash_post": "agent-text-deepseek-flash_post"
+  "agent-text-deepseek-flash_post_knowledge": "agent-text-deepseek-flash_post_knowledge"
+  "agent-text-deepseek-flash_post_wof": "agent-text-deepseek-flash_post_wof"
+  "agent-text-deepseek-flash_post_wok": "agent-text-deepseek-flash_post_wok"
+  "agent-text-deepseek-flash_post_rscsv": "agent-text-deepseek-flash_post_rscsv"

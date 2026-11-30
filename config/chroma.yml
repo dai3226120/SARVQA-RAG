@@ -1,0 +1,70 @@
+collection_name: agent
+persist_diretory: agent/chroma_db
+k: 5
+# 日志库/切片库均为全量精确检索(faiss 暴力扫描)：
+# k 参数只是"返回条数上限"而非"搜索范围"，取小不损失检索质量，只减少
+# 冗余 metadata 拉取与 LLM 上下文体积。
+# 隶属度检索固定取全量库中隶属度最高的一条(top-1)与 fit_threshold 比对：
+# 命中即直接用该条日志存储的切片内容快照召回，不消费 slice_k；
+# 未命中才降级切片检索。
+# slice_k 仅作用于"切片检索路径"（隶属度未命中降级 / _rscsv 直接检索）：
+# 检索多少就送多少，slice_k 条候选全部保留拼进 LLM 上下文
+# top_p: 5   # 已弃用：检索多少就送多少，切片检索固定保留全部 slice_k 条；未来需要"检索多送少"时再恢复
+slice_k: 10
+# membership_k: 5   # 已弃用：隶属度检索固定取全量库 top-1，无需配置；未来需要多日志召回时再恢复
+w1: 0.9
+w2: 0.1
+bleu_weight: 0.75
+overlap_weight: 0.25
+data_path: agent/data
+md5_hex_store: agent/md5.text
+md5_log_store: agent/md5_log.text
+allow_knowledge_file_type: ["txt", "pdf", "md"]
+
+# 模型配置
+vlm_agent_type: "doubao"  # 可选: doubao (使用 mainagent_rscsv), internvl (使用 mainagent_internVL_rscsv)
+chunk_size: 500 # 从 200 放大到 500，保证专业学术段落、公式、定义的完整语义
+chunk_overlap: 50 # 保持 10% 左右的重叠度，防止边缘信息丢失
+separators: ["\n\n", "\n", " ", ""] # 💡 移除 . 和 !，引入空格，完美适配英文语料切片，防止专业术语/浮点数被切断
+# 知识库（阶段0）检索参数：返回条数与相关性阈值
+# 实测分数分布（BGE-m3 + Chroma relevance score）：相关段落 0.25-0.34，无关噪音 0.16-0.22；
+# 阈值过滤低相关片段，避免将无关上下文注入模型；候选多取 3 倍再过滤，保证过滤后仍够数
+knowledge_retrieve_k: 5            # 知识库最终返回条数（注入 LLM 上下文的条数）
+knowledge_relevance_threshold: 0.20  # 相关性阈值：低于此分数的检索结果不注入上下文
+
+# 以下是你原有的高级聚类配置，保持原样：
+clustering:
+  n_clusters: 50
+  slice_size: 5
+
+collections:
+  slices: "sar_slices_collection"
+  cluster_centers: "sar_cluster_centers"   # 类别中心持久化集合（切片库重建时才重算写回）
+
+retrieval:
+  fit_threshold: 0.25   # 隶属度归属阈值（阶段1 μ_C ≥ 此值则归属该语境分类；60条实测分布 0.25→命中率72%）
+  temperature: 0.02   # 类别中心 Softmax 温度系数 τ（越小分布越尖锐；500 类库实测 0.1 过平，取 0.02）
+  enable_rag_context: true   # 是否在混合检索阶段 0 启用 RAG 知识库向量检索
+
+  # ── 方案 a：按数据集限定可检索的切片簇范围（2026-09-28 用户决定）──
+  # 切片库是**混合**的：SAR-TEXT 的聚类 0~49（31,100 条）+ JL1 的 50~99（3,050 条，50 簇）。
+  # ⚠️ 2026-09-30 重划：JL1 由「5 簇 / 3,015 条」重建为「50 簇 / 3,050 条」，
+  #    测试集也按 pair 分组重划（旧的 pair 级泄漏 96.7% 已消除），旧 JL1 结果全部作废。
+  # 若两边共用全库，JL1（光学）任务会检索到大量 SAR 切片（占库 91.2%），
+  # 于是「光学 vs SAR 的模态差异」与「检索语料与问题不匹配」两个变量会混在一起，
+  # 做不出干净归因。故各数据集**只用自己那部分切片**。
+  # 未在此列出的 dataset_tag → 不限制（全量），保证与改前行为一致。
+  dataset_cluster_range:
+    val: [0, 49]        # SAR-TEXT（微波 SAR 图像）
+    val500: [0, 49]     # SAR-TEXT 验证用 500 条固定子集（random_state=20261003，id指纹 f42dfbc2aaad）
+    jl1_val: [50, 99]   # JL1（吉林一号光学图像；50 簇，由 archive/tmp-scripts/jl1/rebuild_jl1_slices.py 重建）
+    # 验证用 500 条固定子集（用户 2026-10-03 定：验证只跑 500 条，只有正式全量矩阵才全跑）。
+    # 必须与 jl1_val 同范围，否则会退化成全库检索、JL1 问题去和 SAR 簇竞争（结论会反向）。
+    # 子集文件：dataset_split/jl1_val500.csv（random_state=20261003，id 指纹 039765eaab7f）
+    jl1_val500: [50, 99]
+
+# 日志库语义去重与容量控制（flush_pending_logs.py 入库时生效）
+dedup:
+  sim_threshold: 0.92   # 同图问题级余弦相似度≥此值判定为问法变体（实测：存量库 max=0.884，零误合并；勿下调至 0.85-0.88 区间，会误合并同图不同问题）
+  pre_filter: 0.80      # 文档级相似度预筛阈值，低于此值的同图候选不做问题级复核（省嵌入）
+  max_log_records: 0    # 0 = 自动 = round(1.5 × 切片库条数)；正整数 = 硬上限

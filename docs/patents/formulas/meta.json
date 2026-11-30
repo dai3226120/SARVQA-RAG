@@ -1,0 +1,46 @@
+{
+  "kb_D": {
+    "width_in": 1.26,
+    "height_in": 0.27
+  },
+  "kb_encode": {
+    "width_in": 1.54,
+    "height_in": 0.79
+  },
+  "kb_objective": {
+    "width_in": 5.23,
+    "height_in": 0.61
+  },
+  "kb_sizebounds": {
+    "width_in": 3.22,
+    "height_in": 1.25
+  },
+  "kb_slice": {
+    "width_in": 1.5,
+    "height_in": 1.08
+  },
+  "kb_set": {
+    "width_in": 1.6,
+    "height_in": 0.29
+  },
+  "ret_center": {
+    "width_in": 1.02,
+    "height_in": 0.56
+  },
+  "ret_center_index": {
+    "width_in": 1.63,
+    "height_in": 0.27
+  },
+  "ret_cosine": {
+    "width_in": 0.84,
+    "height_in": 0.19
+  },
+  "ret_membership": {
+    "width_in": 1.77,
+    "height_in": 0.49
+  },
+  "ret_set": {
+    "width_in": 1.34,
+    "height_in": 0.25
+  }
+}

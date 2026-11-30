@@ -1,0 +1,6 @@
+arXiv API Terms of Use notification
+Recorded: 2026-09-15
+
+This project uses the 'literature-search-arxiv' skill. The user was notified to review
+https://info.arxiv.org/help/api/index.html
+and to always check the license of each retrieved paper for restrictions.
